@@ -1,24 +1,17 @@
-// /api/content            → the published content (null if nothing was published yet)
-// /api/content?preview=1  → the unpublished draft, for a signed-in admin only
+// /api/content?preview=1 → the unpublished draft, for the signed-in admin only.
+// Visitors never call this: the live site reads the static file /content/published.json.
 import { send, query, fail } from "./_lib/http.js";
 import { isAdmin } from "./_lib/auth.js";
-import { storageReady, readDoc } from "./_lib/store.js";
+import { storageProblem, readDraft, readPublished } from "./_lib/store.js";
 
 export default async function handler(req, res) {
   try {
-    if (req.method !== "GET") return send(res, 405, { error: "Not allowed." });
-    if (!storageReady()) return send(res, 200, { content: null, preview: false });
-
-    if (query(req).get("preview") === "1") {
-      if (!isAdmin(req)) return send(res, 401, { error: "Sign in to the admin panel to see the preview." });
-      const draft = await readDoc("draft");
-      const content = draft || (await readDoc("published"));
-      return send(res, 200, { content, preview: true, hasDraft: Boolean(draft) });
-    }
-
-    const content = await readDoc("published");
-    // Shared cache for 20 seconds, so published changes show up within about half a minute.
-    return send(res, 200, { content, preview: false }, { "Cache-Control": "public, max-age=0, s-maxage=20" });
+    if (req.method !== "GET" || query(req).get("preview") !== "1") return send(res, 404, { error: "Not found." });
+    if (!isAdmin(req)) return send(res, 401, { error: "Sign in to the admin panel to see the preview." });
+    if (storageProblem()) return send(res, 200, { content: null, preview: true });
+    const draft = await readDraft();
+    const content = draft || (await readPublished());
+    return send(res, 200, { content, preview: true, hasDraft: Boolean(draft) });
   } catch (e) {
     fail(res, e);
   }

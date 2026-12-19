@@ -1,7 +1,7 @@
 // /api/auth?action=session | login | logout
 import { send, query, readJson, fromAdminPage, fail } from "./_lib/http.js";
 import { loginConfigured, checkLogin, isAdmin, signInCookie, signOutCookie } from "./_lib/auth.js";
-import { storageReady } from "./_lib/store.js";
+import { storageProblem } from "./_lib/store.js";
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -10,7 +10,7 @@ export default async function handler(req, res) {
     const action = query(req).get("action");
 
     if (req.method === "GET" && action === "session") {
-      return send(res, 200, { configured: loginConfigured(), loggedIn: isAdmin(req), storage: storageReady() });
+      return send(res, 200, { configured: loginConfigured(), loggedIn: isAdmin(req), storageProblem: storageProblem() });
     }
 
     if (req.method !== "POST" || !fromAdminPage(req)) return send(res, 405, { error: "Not allowed." });

@@ -15,7 +15,9 @@ if (existsSync(envFile)) {
     if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
   }
 }
-process.env.LOCAL_STORE_DIR ||= path.resolve(here, "..", ".data");
+// Without GITHUB_TOKEN, everything is stored in ../.data (local mode).
+if (!process.env.GITHUB_TOKEN) process.env.LOCAL_STORE_DIR ||= path.resolve(here, "..", ".data");
+const LOCAL = process.env.LOCAL_STORE_DIR || "";
 const PORT = Number(process.env.PORT || 5178);
 
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
@@ -42,10 +44,12 @@ http.createServer(async (req, res) => {
   const p = decodeURIComponent(url.pathname);
   const apiName = p.match(/^\/api\/(auth|content|admin)$/)?.[1];
   if (apiName) return api[apiName](req, res);
-  if (p.startsWith("/__local/")) {
-    const file = path.resolve(process.env.LOCAL_STORE_DIR, p.slice("/__local/".length));
-    if (!file.startsWith(path.resolve(process.env.LOCAL_STORE_DIR))) return res.writeHead(403).end();
-    return serveFile(res, file);
+  // Local mode: what "Publish" produced stands in for the deployed files.
+  if (LOCAL && p === "/content/published.json" && existsSync(path.join(LOCAL, "published.json"))) {
+    return serveFile(res, path.join(LOCAL, "published.json"));
+  }
+  if (LOCAL && /^\/assets\/uploads\/[\w.-]+$/.test(p)) {
+    return serveFile(res, path.join(LOCAL, "uploads", path.basename(p)));
   }
   let file = path.resolve(root, "." + p);
   if (!file.startsWith(root) || file.includes(`${path.sep}api${path.sep}`)) return res.writeHead(403).end();

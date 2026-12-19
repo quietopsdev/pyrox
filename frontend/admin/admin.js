@@ -64,9 +64,9 @@
       return;
     }
     if (!s.loggedIn) return showLogin();
-    if (!s.storage) {
+    if (s.storageProblem) {
       show("#loadingView");
-      $("#loadingView").innerHTML = `<div class="login-box"><h1>Storage not connected</h1><p>To save images, connect a Vercel Blob store: in Vercel open the project → <b>Storage</b> → <b>Create</b> → <b>Blob</b> (public access) → connect it to this project, then redeploy.</p><button class="btn ghost" id="lo2">Sign out</button></div>`;
+      $("#loadingView").innerHTML = `<div class="login-box"><h1>One more setup step</h1><p>${esc(s.storageProblem)}</p><button class="btn ghost" id="lo2">Sign out</button></div>`;
       $("#lo2").onclick = logout;
       return;
     }
@@ -346,6 +346,7 @@
     if (!file || !actions.has(key)) return;
     busyKey = key; render();
     try {
+      await saving; // one change at a time
       const img = await prepareImage(file);
       const { url } = await admin("upload", img);
       const act = actions.get(key);
@@ -359,6 +360,15 @@
     }
   });
 
+  // Images published a moment ago are not on the live site until Vercel has redeployed:
+  // show them through the admin API meanwhile.
+  addEventListener("error", e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.retried) return;
+    const m = (img.getAttribute("src") || "").match(/assets\/uploads\/([\w.-]+)$/);
+    if (m) { img.dataset.retried = "1"; img.src = `/api/admin?action=image&f=${m[1]}`; }
+  }, true);
+
   /* ---------- confirm dialog ---------- */
   let modalResolve = null;
   function confirmBox({ title, text, ok = "Delete", img, danger = true }) {
@@ -367,7 +377,7 @@
     $("#mOk").textContent = ok;
     $("#mOk").className = danger ? "btn danger" : "btn";
     $("#mImg").hidden = !img;
-    if (img) $("#mImg").src = src(img);
+    if (img) { delete $("#mImg").dataset.retried; $("#mImg").src = src(img); }
     $("#modal").hidden = false;
     setTimeout(() => $("#mCancel").focus(), 30);
     return new Promise(r => { modalResolve = r; });
@@ -433,7 +443,7 @@
     await saving;
     if (saveError) { toast("Fix the unsaved change first (press Retry).", true); return; }
     const n = changeList.length;
-    const ok = await confirmBox({ title: "Publish to the live website?", text: `${n} change${n === 1 ? "" : "s"} will go live for every visitor. Deleted products and images are removed from the website for good.`, ok: "Publish now", danger: false });
+    const ok = await confirmBox({ title: "Publish to the live website?", text: `${n} change${n === 1 ? "" : "s"} will go live for every visitor in about a minute. Deleted products and images are removed from the website for good.`, ok: "Publish now", danger: false });
     if (!ok) return;
     $("#publishBtn").disabled = true; $("#pvPublish").disabled = true;
     try {
@@ -443,7 +453,7 @@
       draft = clone(base);
       render();
       if (!$("#pv").hidden) reloadPreview();
-      toast("Published. The live site shows the changes within about 30 seconds.");
+      toast("Published. Vercel is updating the live site; the changes show in about a minute.");
     } catch (err) {
       renderStatus();
       toast(`Not published: ${err.message}`, true);

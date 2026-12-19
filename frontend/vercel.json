@@ -1,0 +1,13 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "cms-draft": false
+    }
+  },
+  "headers": [
+    {
+      "source": "/content/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    }
+  ]
+}

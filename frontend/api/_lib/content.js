@@ -1,9 +1,11 @@
 // Checks a content document before it is saved, so a bad save can never break the site.
 
+export const UPLOAD_NAME = /^\d{13}-[0-9a-f]{16}\.(jpg|png|webp)$/;
+export const DRAFT_IMAGE_PREFIX = "/api/admin?action=image&f=";
 const IMAGE = [
-  /^assets\/img\/[\w.-]+\.(jpe?g|png|webp)$/i,                                        // built-in photos
-  /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/images\/[\w.-]+$/i,       // uploads on Vercel
-  /^\/__local\/images\/[\w.-]+$/                                                       // uploads in local dev
+  /^assets\/img\/[\w.-]+\.(jpe?g|png|webp)$/i,                                 // built-in photos
+  /^assets\/uploads\/\d{13}-[0-9a-f]{16}\.(jpg|png|webp)$/,                     // published uploads
+  /^\/api\/admin\?action=image&f=\d{13}-[0-9a-f]{16}\.(jpg|png|webp)$/         // uploads still in the draft
 ];
 const isImage = v => typeof v === "string" && IMAGE.some(r => r.test(v));
 const isText = v => typeof v === "string" && v.length <= 5000;
@@ -15,7 +17,7 @@ function bad(msg) {
 
 export function validateContent(c) {
   if (!c || typeof c !== "object" || Array.isArray(c)) throw bad("not an object");
-  if (JSON.stringify(c).length > 1024 * 1024) throw bad("too large");
+  if (JSON.stringify(c).length > 800 * 1024) throw bad("too large");
   for (const k of ["announcements", "groups", "slides", "categories", "hardware", "services"]) {
     if (!Array.isArray(c[k])) throw bad(`${k} must be a list`);
   }
@@ -57,7 +59,9 @@ export function validateContent(c) {
   return c;
 }
 
-// Every image address used by a content document (for clean-up of old uploads).
-export function contentText(c) {
-  return c ? JSON.stringify(c) : "";
+// Turns draft image addresses into their published form and lists the uploads in use.
+export function toPublished(c) {
+  const text = JSON.stringify(c).split(DRAFT_IMAGE_PREFIX).join("assets/uploads/");
+  const used = [...new Set([...text.matchAll(/assets\/uploads\/([\w.-]+)/g)].map(m => m[1]))];
+  return { doc: JSON.parse(text), used };
 }

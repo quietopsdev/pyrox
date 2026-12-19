@@ -1,37 +1,42 @@
 /* Pyrox website.
-   Content comes from /api/content (what the admin published). If nothing has been
-   published yet, or the API is not available, the built-in content/default.json is used.
+   Visitors load the static file content/published.json, which the admin panel updates
+   on Publish (it is committed to the repository and Vercel redeploys). If it is missing,
+   the built-in content/default.json is used.
    Add ?preview=1 to the address to see the admin's unpublished draft (admin sign-in needed). */
 
 const PREVIEW = new URLSearchParams(location.search).get("preview") === "1";
 
 async function loadContent() {
-  const getJson = async url => {
-    const r = await fetch(url, { credentials: "same-origin", cache: "no-store" });
-    return { ok: r.ok, status: r.status, data: r.ok ? await r.json() : null };
-  };
-  // { data } on success, { unauthorized: true } for a preview without admin sign-in, {} if there is no usable answer.
-  const fromApi = async wantPreview => {
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        const r = await getJson(`/api/content${wantPreview ? "?preview=1" : ""}`);
-        if (r.ok) return { data: r.data };
-        if (r.status === 401) return { unauthorized: true };
-        if (r.status === 404) return {}; // no API (plain static hosting)
-      } catch { /* network error: try again */ }
-      await new Promise(res => setTimeout(res, 400 * (attempt + 1)));
+  const getJson = async (url, opts = {}) => {
+    try {
+      const r = await fetch(url, { credentials: "same-origin", cache: "no-cache", ...opts });
+      return { ok: r.ok, status: r.status, data: r.ok ? await r.json() : null };
+    } catch {
+      return { ok: false, status: 0, data: null };
     }
-    return {};
   };
   let note = "";
-  let res = await fromApi(PREVIEW);
-  if (res.unauthorized) { note = "signin"; res = await fromApi(false); } // show the live content instead
-  const preview = Boolean(res.data?.preview);
-  if (res.data?.content) return { content: res.data.content, preview, note };
-  // Nothing saved or published yet: use the built-in content.
-  const r = await getJson("content/default.json");
-  if (!r.ok) throw new Error("Built-in content could not be loaded");
-  return { content: r.data, preview, note };
+  if (PREVIEW) {
+    const r = await getJson("/api/content?preview=1", { cache: "no-store" });
+    if (r.ok && r.data.content) return { content: r.data.content, preview: true, note };
+    if (r.status === 401) note = "signin"; // not signed in: show the live content
+  }
+  for (const url of ["content/published.json", "content/default.json"]) {
+    const r = await getJson(url);
+    if (r.ok && r.data) return { content: r.data, preview: PREVIEW && !note, note };
+  }
+  throw new Error("Content could not be loaded");
+}
+
+// In the admin preview, images published a moment ago may not be deployed yet:
+// load them through the admin API until Vercel has finished.
+if (PREVIEW) {
+  addEventListener("error", e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.retried) return;
+    const m = (img.getAttribute("src") || "").match(/assets\/uploads\/([\w.-]+)$/);
+    if (m) { img.dataset.retried = "1"; img.src = `/api/admin?action=image&f=${m[1]}`; }
+  }, true);
 }
 
 function start(D, meta) {
