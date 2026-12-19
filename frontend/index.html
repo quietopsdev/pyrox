@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyrox | Technology for a safer way out</title>
+<meta name="claude:search" content="A brand website for Pyrox, a maker of fire doors, fire glass and panic exit systems. Visitors browse fifteen product collections such as steel fire doors, sliding fire doors, smoke downstands and panic exit hardware, read technical specifications, and build an enquiry list to request a quote. It has a luxury-retail look with a rotating announcement bar, full-screen hero slideshow, product carousels and a black footer, in black, white and lime green.">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="promo" role="region" aria-label="Announcements">
+  <button class="promo-btn" id="promoPrev" aria-label="Previous message">‹</button>
+  <p id="promoText">Fire glass &amp; panic exit systems, certified under the applicable standards</p>
+  <button class="promo-btn" id="promoNext" aria-label="Next message">›</button>
+</div>
+
+<header class="top" id="top">
+  <div class="top-l">
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span class="hide-sm">Menu</span>
+    </button>
+    <button class="icon-btn" id="searchBtn" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span class="hide-sm">Search</span>
+    </button>
+  </div>
+  <a class="logo" href="#" aria-label="Pyrox home"><img src="assets/logo-dark.png" alt="Pyrox"></a>
+  <div class="top-r">
+    <a class="icon-btn hide-sm" href="#contact">Contact us</a>
+    <a class="icon-btn" href="#contact" aria-label="Enquiry list">
+      <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      <span class="badge" id="bagCount">0</span>
+    </a>
+  </div>
+  <nav class="catnav" aria-label="Collections">
+    <a href="#collections">All products</a>
+    <a href="#steel-fire-doors">Fire doors</a>
+    <a href="#bulletproof-doors">Specialist doors</a>
+    <a href="#smoke-downstand">Smoke &amp; air</a>
+    <a href="#panic-exit-devices">Exit hardware</a>
+    <a href="#about">About Pyrox</a>
+  </nav>
+</header>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <img src="assets/logo-dark.png" alt="Pyrox">
+    <button class="icon-btn" id="drawerClose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="drawerBody"></div>
+</aside>
+
+<div class="search" id="search" aria-hidden="true">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+    <input id="q" type="search" placeholder="Search doors, glass, hardware, fire class…" autocomplete="off" aria-label="Search products">
+    <button class="icon-btn" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="search-res" id="searchRes"></div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<main id="app"></main>
+
+<section class="services">
+  <h2>Discover our services</h2>
+  <div class="svc-row" id="svc"></div>
+</section>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="news">
+      <img src="assets/logo-light.png" alt="Pyrox" class="foot-logo">
+      <p>Technology for a safer way out. Product news and new certifications, a few times a year.</p>
+      <form id="newsForm" class="news-form">
+        <input id="newsEmail" type="email" required placeholder="Email address" aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="news-msg" id="newsMsg" role="status"></p>
+    </div>
+    <div><h3>Products</h3><ul id="footProducts"></ul></div>
+    <div><h3>More doors</h3><ul id="footProducts2"></ul></div>
+    <div>
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#about">About Pyrox</a></li>
+        <li><a href="#collections">All collections</a></li>
+        <li><a href="#contact">Request a quote</a></li>
+      </ul>
+      <h3>Carl-F BV</h3>
+      <address>Amsteldijk 216<br>1079 LK Amsterdam<br>Netherlands<br><a href="https://www.carlfitch.com">www.carlfitch.com</a></address>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© <span id="yr"></span> Pyrox® · A Carl Fitch Enterprise</span>
+    <span>Product data from the Pyrox Fire Glass &amp; Panic Exit System brochure</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
