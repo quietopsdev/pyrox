@@ -1,21 +1,77 @@
-{
-  const D = window.PYROX;
+/* Pyrox website.
+   Content comes from /api/content (what the admin published). If nothing has been
+   published yet, or the API is not available, the built-in content/default.json is used.
+   Add ?preview=1 to the address to see the admin's unpublished draft (admin sign-in needed). */
+
+const PREVIEW = new URLSearchParams(location.search).get("preview") === "1";
+
+async function loadContent() {
+  const getJson = async url => {
+    const r = await fetch(url, { credentials: "same-origin", cache: "no-store" });
+    return { ok: r.ok, status: r.status, data: r.ok ? await r.json() : null };
+  };
+  // { data } on success, { unauthorized: true } for a preview without admin sign-in, {} if there is no usable answer.
+  const fromApi = async wantPreview => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const r = await getJson(`/api/content${wantPreview ? "?preview=1" : ""}`);
+        if (r.ok) return { data: r.data };
+        if (r.status === 401) return { unauthorized: true };
+        if (r.status === 404) return {}; // no API (plain static hosting)
+      } catch { /* network error: try again */ }
+      await new Promise(res => setTimeout(res, 400 * (attempt + 1)));
+    }
+    return {};
+  };
+  let note = "";
+  let res = await fromApi(PREVIEW);
+  if (res.unauthorized) { note = "signin"; res = await fromApi(false); } // show the live content instead
+  const preview = Boolean(res.data?.preview);
+  if (res.data?.content) return { content: res.data.content, preview, note };
+  // Nothing saved or published yet: use the built-in content.
+  const r = await getJson("content/default.json");
+  if (!r.ok) throw new Error("Built-in content could not be loaded");
+  return { content: r.data, preview, note };
+}
+
+function start(D, meta) {
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const app = $("#app");
   const cats = D.categories;
+  const sec = D.sections || {};
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const byId = Object.fromEntries([...cats.map(c => [c.id, { ...c, kind: "cat" }]), ...D.hardware.map(h => [h.id, { ...h, kind: "hw", hero: h.img }])]);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
   const heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  const PAGES = ["", "home", "collections", "about", "contact", "enquiry"];
+  // A link to a product that was deleted goes to the collections page instead.
+  const link = href => {
+    const h = String(href || "").replace(/^#/, "");
+    return PAGES.includes(h) || byId[h]?.kind === "cat" ? `#${h}` : "#collections";
+  };
+  const firstOfGroup = g => cats.find(c => c.group === g);
+  const groupHref = g => (firstOfGroup(g) ? `#${firstOfGroup(g).id}` : "#collections");
+
+  /* ---------- preview banner ---------- */
+  const inAdminFrame = window.self !== window.top; // shown inside the admin's preview window
+  if ((meta.preview && !inAdminFrame) || meta.note === "signin") {
+    const bar = document.createElement("div");
+    bar.className = "pv-bar";
+    bar.innerHTML = meta.preview
+      ? `<b>Preview</b><span>This shows unpublished changes. Visitors still see the live site.</span><a href="/admin/">Back to admin</a>`
+      : `<b>Preview unavailable</b><span>Sign in to the admin panel to see unpublished changes.</span><a href="/admin/" target="_top">Sign in</a>`;
+    document.body.prepend(bar);
+  }
 
   /* ---------- enquiry list ---------- */
   let list = store.get("pyrox-enquiry", []).filter(id => byId[id]);
   const inList = id => list.includes(id);
   function toggle(id) {
+    if (!byId[id]) return;
     list = inList(id) ? list.filter(x => x !== id) : [...list, id];
     store.set("pyrox-enquiry", list);
     syncBag();
@@ -35,9 +91,9 @@
     b.textContent = on ? "Added to enquiry ✓" : "Add to enquiry";
   }
   let tt;
-  function toast(msg, link) {
+  function toast(msg, withLink) {
     const t = $("#toast");
-    t.innerHTML = esc(msg) + (link ? ' <a href="#contact">View enquiry</a>' : "");
+    t.innerHTML = esc(msg) + (withLink ? ' <a href="#contact">View enquiry</a>' : "");
     t.classList.add("on");
     clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 3200);
   }
@@ -45,95 +101,97 @@
   /* ---------- pieces ---------- */
   const card = it => `
     <article class="card">
-      <button class="fav ${inList(it.id) ? "on" : ""}" data-fav="${it.id}" aria-pressed="${inList(it.id)}" aria-label="Add ${esc(it.name)} to enquiry">${heart}</button>
-      <a href="#${it.kind === "hw" ? "panic-exit-devices" : it.id}">
-        <div class="ph"><img loading="lazy" src="${it.hero || it.img}" alt="${esc(it.name)}"></div>
+      <button class="fav ${inList(it.id) ? "on" : ""}" data-fav="${esc(it.id)}" aria-pressed="${inList(it.id)}" aria-label="Add ${esc(it.name)} to enquiry">${heart}</button>
+      <a href="${it.kind === "hw" ? link("#panic-exit-devices") : `#${esc(it.id)}`}">
+        <div class="ph"><img loading="lazy" src="${esc(it.hero)}" alt="${esc(it.name)}"></div>
         <div class="info"><h3>${esc(it.short || it.name)}</h3><div class="meta">${esc(it.rating || it.note)}</div></div>
       </a>
     </article>`;
-  const chip = c => `<a class="chip" href="#${c.id}"><img loading="lazy" src="${c.hero}" alt="">${esc(c.short || c.name)}</a>`;
+  const chip = c => `<a class="chip" href="#${esc(c.id)}"><img loading="lazy" src="${esc(c.hero)}" alt="">${esc(c.short || c.name)}</a>`;
   const carousel = (id, items) => `
     <div class="car-wrap"><div class="car" id="${id}" tabindex="0" aria-label="Products">${items.map(card).join("")}</div>
     <div class="car-nav"><button data-car="${id}" data-dir="-1" aria-label="Previous">‹</button><button data-car="${id}" data-dir="1" aria-label="Next">›</button></div></div>`;
-  const groupItems = g => g === "hardware" ? [byId["panic-exit-devices"], ...D.hardware.map(h => byId[h.id])] : cats.filter(c => c.group === g).map(c => byId[c.id]);
+  const groupItems = g => (g === "hardware"
+    ? [byId["panic-exit-devices"], ...D.hardware.map(h => byId[h.id])]
+    : cats.filter(c => c.group === g).map(c => byId[c.id])).filter(Boolean);
+  const liveGroups = () => D.groups.filter(g => groupItems(g.id).length);
+  const pageHero = (img, inner, style = "") =>
+    `<section class="c-hero${img ? "" : " noimg"}"${style}>${img ? `<img src="${esc(img)}" alt="">` : ""}<div class="txt">${inner}</div></section>`;
 
   /* ---------- views ---------- */
-  const slides = [
-    { img: "assets/img/steel-hero.jpg", h: "Technology for a safer way out", p: "Fire glass, fire doors and panic exit systems engineered for modern buildings.", href: "#collections", a: "Discover the collections" },
-    { img: "assets/img/sliding-hero.jpg", h: "Sliding Fire Doors", p: "Large openings that close by themselves the moment the fire alarm sounds. EI90 to EI120.", href: "#sliding-fire-doors", a: "Discover more" },
-    { img: "assets/img/tunnel-hero.jpg", h: "Built for the toughest exits", p: "Tunnel doors, niches and emergency-vehicle passages from EI30 to EI90.", href: "#tunnel-doors", a: "Explore tunnel doors" },
-    { img: "assets/img/downstand-1.jpg", h: "Smoke Downstand", p: "Frameless glass smoke barriers for atriums and escalators, DH30 and D120.", href: "#smoke-downstand", a: "Discover more" }
-  ];
-
   function home() {
+    const slides = D.slides || [];
+    const tabs = liveGroups();
+    const special = ["bulletproof-doors", "x-ray-doors", "soundproof-doors", "fire-cabinet", "fire-security-doors", "passage-control"].map(id => byId[id]).filter(Boolean);
     return `
-    <section class="hero" aria-roledescription="carousel" aria-label="Featured">
-      ${slides.map((s, i) => `<div class="slide ${i ? "" : "on"}" aria-hidden="${!!i}"><img src="${s.img}" alt="" ${i ? 'loading="lazy"' : ""}>
-        <div class="hero-txt"><h1>${s.h}</h1><p>${s.p}</p><a class="ulink" href="${s.href}">${s.a}</a></div></div>`).join("")}
-      <div class="dots">${slides.map((_, i) => `<button data-slide="${i}" class="${i ? "" : "on"}" aria-label="Show slide ${i + 1}"></button>`).join("")}</div>
-    </section>
+    ${slides.length ? `<section class="hero" aria-roledescription="carousel" aria-label="Featured">
+      ${slides.map((s, i) => `<div class="slide ${i ? "" : "on"}" aria-hidden="${!!i}"><img src="${esc(s.img)}" alt="" ${i ? 'loading="lazy"' : ""}>
+        <div class="hero-txt"><h1>${esc(s.title)}</h1><p>${esc(s.text)}</p><a class="ulink" href="${link(s.href)}">${esc(s.cta)}</a></div></div>`).join("")}
+      ${slides.length > 1 ? `<div class="dots">${slides.map((_, i) => `<button data-slide="${i}" class="${i ? "" : "on"}" aria-label="Show slide ${i + 1}"></button>`).join("")}</div>` : ""}
+    </section>` : ""}
 
-    <section class="sec rv">
-      <div class="sec-h"><h2>Explore the collections</h2><p>Fifteen product families, from steel fire doors to the last hinge on the escape route.</p></div>
+    ${cats.length ? `<section class="sec rv">
+      <div class="sec-h"><h2>Explore the collections</h2><p>${cats.length} product ${cats.length === 1 ? "family" : "families"}, from fire doors to the last hinge on the escape route.</p></div>
       <div class="chips">${cats.map(chip).join("")}</div>
-    </section>
+    </section>` : ""}
 
-    <section class="sec rv" style="padding-top:0">
-      <div class="tabs" role="tablist">${D.groups.map((g, i) => `<button role="tab" data-tab="${g.id}" class="${i ? "" : "on"}" aria-selected="${!i}">${g.name}</button>`).join("")}</div>
-      <div id="tabPanel">${carousel("car1", groupItems("fire"))}</div>
-    </section>
+    ${tabs.length ? `<section class="sec rv" style="padding-top:0">
+      <div class="tabs" role="tablist">${tabs.map((g, i) => `<button role="tab" data-tab="${esc(g.id)}" class="${i ? "" : "on"}" aria-selected="${!i}">${esc(g.name)}</button>`).join("")}</div>
+      <div id="tabPanel">${carousel("car1", groupItems(tabs[0].id))}</div>
+    </section>` : ""}
 
-    <section class="split rv">
-      <div class="pic"><img loading="lazy" src="assets/img/facility.jpg" alt="Industrial facility seen from above"></div>
+    ${sec.about?.img ? `<section class="split rv">
+      <div class="pic"><img loading="lazy" src="${esc(sec.about.img)}" alt="Pyrox facility"></div>
       <div class="txt">
         <h2>Pyrox by Carl Fitch</h2>
         <p>Advanced fire safety and exit solutions for commercial, residential, hospitality and industrial spaces, built on precision engineering, durability and compliance with global safety standards.</p>
         <a class="ulink" href="#about" style="align-self:flex-start">Discover our story</a>
       </div>
-    </section>
+    </section>` : ""}
 
     <section class="figs rv" aria-label="Key figures">
-      <div><b>15</b><span>product families</span></div>
+      <div><b>${cats.length}</b><span>product families</span></div>
       <div><b><em>EI</em>120</b><span>highest fire class, solid steel doors</span></div>
       <div><b>60 mm</b><span>lead shielding in X-ray doors</span></div>
       <div><b>300 kg</b><span>load on ENS300 concealed hinges</span></div>
     </section>
 
-    <section class="feature rv">
-      <img loading="lazy" src="assets/img/panic-hero.jpg" alt="Fire door with a panic push bar">
-      <div class="txt"><h2>Panic Exit Devices</h2><p>Cross bars, touch bars, trims, hinges and ANSI grade 1 closers that complete every fire-rated door.</p><a class="ulink" href="#panic-exit-devices">Shop the hardware</a></div>
-    </section>
+    ${sec.feature?.img ? `<section class="feature rv">
+      <img loading="lazy" src="${esc(sec.feature.img)}" alt="Fire door with a panic push bar">
+      <div class="txt"><h2>Panic Exit Devices</h2><p>Cross bars, touch bars, trims, hinges and ANSI grade 1 closers that complete every fire-rated door.</p><a class="ulink" href="${link("#panic-exit-devices")}">Shop the hardware</a></div>
+    </section>` : ""}
 
-    <section class="sec rv">
+    ${special.length ? `<section class="sec rv">
       <div class="sec-h"><h2>Specialist protection</h2><p>When fire is only one of the risks.</p></div>
-      ${carousel("car2", ["bulletproof-doors", "x-ray-doors", "soundproof-doors", "fire-cabinet", "fire-security-doors", "passage-control"].map(id => byId[id]))}
-    </section>
+      ${carousel("car2", special)}
+    </section>` : ""}
 
-    <section class="split rv" style="background:#0b0b0b;color:#fff">
-      <div class="txt" style="order:0">
+    ${sec.certified?.img ? `<section class="split rv" style="background:#0b0b0b;color:#fff">
+      <div class="txt">
         <h2>Certified where it matters</h2>
         <p style="color:#cfcfcf">Pyrox doors are certified by competent institutions and authorities under the applicable standards, and every frame carries its own data plate with type, fire class and classification report.</p>
-        <a class="ulink" href="#steel-fire-doors" style="align-self:flex-start">See the technical data</a>
+        <a class="ulink" href="${link("#steel-fire-doors")}" style="align-self:flex-start">See the technical data</a>
       </div>
-      <div class="pic"><img loading="lazy" src="assets/img/steel-3.jpg" alt="Steel fire door in an underground car park"></div>
-    </section>`;
+      <div class="pic"><img loading="lazy" src="${esc(sec.certified.img)}" alt="Steel fire door in an underground car park"></div>
+    </section>` : ""}`;
   }
 
   function collections() {
+    const groups = liveGroups();
     return `
-    <section class="c-hero" style="height:min(50vh,460px)"><img src="assets/img/alu-1.jpg" alt=""><div class="txt">
-      <div class="crumbs"><a href="#">Home</a> / All products</div><h1>All collections</h1><p>Fire doors, specialist doors, smoke protection and exit hardware.</p></div></section>
-    ${D.groups.map(g => `<section class="sec rv"><div class="sec-h"><h2>${g.name}</h2></div><div class="tiles">${groupItems(g.id).map(card).join("")}</div></section>`).join("")}`;
+    ${pageHero(sec.collectionsHero?.img, `<div class="crumbs"><a href="#">Home</a> / All products</div><h1>All collections</h1><p>Fire doors, specialist doors, smoke protection and exit hardware.</p>`, ' style="height:min(50vh,460px)"')}
+    ${groups.length ? groups.map(g => `<section class="sec rv"><div class="sec-h"><h2>${esc(g.name)}</h2></div><div class="tiles">${groupItems(g.id).map(card).join("")}</div></section>`).join("")
+      : `<section class="sec"><p class="empty-note">No products are listed at the moment.</p></section>`}`;
   }
 
   function collection(c) {
     const related = cats.filter(x => x.group === c.group && x.id !== c.id).map(x => byId[x.id]);
     const others = related.length ? related : cats.filter(x => x.id !== c.id).slice(0, 4).map(x => byId[x.id]);
-    const group = D.groups.find(g => g.id === c.group);
+    const group = D.groups.find(g => g.id === c.group) || { name: "Products" };
+    const pics = [c.hero, ...(c.gallery || [])];
     return `
-    <section class="c-hero"><img src="${c.hero}" alt=""><div class="txt">
-      <div class="crumbs"><a href="#">Home</a> / <a href="#collections">${group.name}</a> / ${esc(c.name)}</div>
-      <h1>${esc(c.name)}</h1><p>${esc(c.lead)}</p></div></section>
+    ${pageHero(c.hero, `<div class="crumbs"><a href="#">Home</a> / <a href="#collections">${esc(group.name)}</a> / ${esc(c.name)}</div>
+      <h1>${esc(c.name)}</h1><p>${esc(c.lead)}</p>`)}
 
     <section class="sec">
       <div class="c-body">
@@ -141,12 +199,12 @@
           <span class="rating">${esc(c.rating)}</span>
           <h2>${esc(c.short || c.name)}</h2>
           <p>${esc(c.body)}</p>
-          <ul class="models">${c.models.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
-          <div class="btn-row"><button class="btn" data-add="${c.id}">Add to enquiry</button><a class="btn ghost" href="#contact">Request a quote</a></div>
+          <ul class="models">${(c.models || []).map(m => `<li>${esc(m)}</li>`).join("")}</ul>
+          <div class="btn-row"><button class="btn" data-add="${esc(c.id)}">Add to enquiry</button><a class="btn ghost" href="#contact">Request a quote</a></div>
         </div>
         <div class="rv">
           <table class="specs"><caption>Technical data</caption><tbody>
-            ${c.specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
+            ${(c.specs || []).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
           </tbody></table>
           <div class="acc">
             <details><summary>Certification</summary><p>The doors are certified by competent institutions and authorities under the applicable standards. Each frame carries a data plate with serial number, product type, fire class and classification report.</p></details>
@@ -157,18 +215,17 @@
       </div>
     </section>
 
-    ${c.gallery.length ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>In place</h2></div>
-      <div class="gallery">${[c.hero, ...c.gallery].map((g, i) => `<button data-lb="${i}" aria-label="Open image ${i + 1}"><img loading="lazy" src="${g}" alt="${esc(c.name)} installation ${i + 1}"></button>`).join("")}</div></section>` : ""}
+    ${pics.length > 1 ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>In place</h2></div>
+      <div class="gallery">${pics.map((g, i) => `<button data-lb="${i}" aria-label="Open image ${i + 1}"><img loading="lazy" src="${esc(g)}" alt="${esc(c.name)} installation ${i + 1}"></button>`).join("")}</div></section>` : ""}
 
-    ${c.id === "panic-exit-devices" ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>Hardware range</h2></div><div class="tiles">${D.hardware.map(h => card(byId[h.id])).join("")}</div></section>` : ""}
+    ${c.id === "panic-exit-devices" && D.hardware.length ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>Hardware range</h2></div><div class="tiles">${D.hardware.map(h => card(byId[h.id])).join("")}</div></section>` : ""}
 
-    <section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>You may also like</h2></div>${carousel("car3", others)}</section>`;
+    ${others.length ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>You may also like</h2></div>${carousel("car3", others)}</section>` : ""}`;
   }
 
   function about() {
     return `
-    <section class="c-hero"><img src="assets/img/facility.jpg" alt=""><div class="txt">
-      <div class="crumbs"><a href="#">Home</a> / About</div><h1>Technology for a safer way out</h1><p>Pyrox is a Carl Fitch enterprise.</p></div></section>
+    ${pageHero(sec.aboutHero?.img, `<div class="crumbs"><a href="#">Home</a> / About</div><h1>Technology for a safer way out</h1><p>Pyrox is a Carl Fitch enterprise.</p>`)}
     <section class="sec rv"><div class="about-txt">
       <p style="font-size:clamp(18px,2vw,22px);color:#000">Pyrox by Carl Fitch delivers advanced fire safety and exit solutions designed to enhance protection, reliability and modern infrastructure. Our offering covers fire exit systems, emergency hardware and safety solutions for commercial, residential and industrial spaces.</p>
       <h3>What we do</h3><p>We help businesses and institutions safeguard lives and assets through reliable fire exit and safety systems. Innovative designs, high-quality materials and well-engineered mechanisms provide quick, safe and efficient evacuation during emergencies, while integrating into modern architecture.</p>
@@ -176,10 +233,10 @@
       <h3>Where we are</h3><p>Our solutions are implemented across commercial, residential, hospitality and industrial projects, creating safer environments through high-performance fire exit systems that combine advanced engineering with practical function.</p>
     </div></section>
     <section class="figs rv" aria-label="Key figures">
-      <div><b>15</b><span>product families</span></div><div><b><em>EI</em>120</b><span>highest fire class</span></div>
+      <div><b>${cats.length}</b><span>product families</span></div><div><b><em>EI</em>120</b><span>highest fire class</span></div>
       <div><b>Class 3</b><span>ballistic resistance, NV-1</span></div><div><b>D120</b><span>smoke downstand rating</span></div>
     </section>
-    <section class="sec rv"><div class="sec-h"><h2>Our collections</h2></div><div class="chips">${cats.map(chip).join("")}</div></section>`;
+    ${cats.length ? `<section class="sec rv"><div class="sec-h"><h2>Our collections</h2></div><div class="chips">${cats.map(chip).join("")}</div></section>` : ""}`;
   }
 
   function contact() {
@@ -211,7 +268,7 @@
   }
   function renderList() {
     const el = $("#elist"); if (!el) return;
-    el.innerHTML = list.length ? list.map(id => { const it = byId[id]; return `<li><img src="${it.hero}" alt=""><div><b style="font-weight:500">${esc(it.name)}</b><div style="color:#6b6b6b;font-size:13px">${esc(it.rating || it.note)}</div></div><button class="rm" data-rm="${id}">Remove</button></li>`; }).join("")
+    el.innerHTML = list.length ? list.map(id => { const it = byId[id]; return `<li><img src="${esc(it.hero)}" alt=""><div><b style="font-weight:500">${esc(it.name)}</b><div style="color:#6b6b6b;font-size:13px">${esc(it.rating || it.note)}</div></div><button class="rm" data-rm="${esc(id)}">Remove</button></li>`; }).join("")
       : `<li class="empty-note" style="display:block">Your enquiry list is empty. Tap the heart on any product to add it.</li>`;
   }
 
@@ -223,17 +280,16 @@
     clearInterval(timer);
     closeAll();
     let html, title = "Pyrox | Technology for a safer way out";
-    if (!r || r === "home") html = home();
-    else if (r === "collections") { html = collections(); title = "All collections | Pyrox"; }
+    if (r === "collections") { html = collections(); title = "All collections | Pyrox"; }
     else if (r === "about") { html = about(); title = "About | Pyrox"; }
     else if (r === "contact") { html = contact(); title = "Enquiry | Pyrox"; }
     else if (byId[r]?.kind === "cat") { html = collection(byId[r]); title = `${byId[r].name} | Pyrox`; }
     else html = home();
     app.innerHTML = html;
     app.classList.remove("fade"); void app.offsetWidth; app.classList.add("fade");
-    document.title = title;
+    document.title = (meta.preview ? "Preview · " : "") + title;
     scrollTo({ top: 0, behavior: "instant" });
-    const navHref = byId[r]?.group ? "#" + ({ fire: "steel-fire-doors", special: "bulletproof-doors", smoke: "smoke-downstand", hardware: "panic-exit-devices" })[byId[r].group] : "#" + r;
+    const navHref = byId[r]?.group ? groupHref(byId[r].group) : "#" + r;
     $$(".catnav a").forEach(a => a.classList.toggle("on", !!r && a.getAttribute("href") === navHref));
     $$("[data-add]").forEach(setAddBtn);
     if (r === "contact") { renderList(); renderForm(); }
@@ -242,7 +298,7 @@
   }
 
   function startHero() {
-    const s = $$(".slide"), d = $$(".dots button"); if (!s.length) return;
+    const s = $$(".slide"), d = $$(".dots button"); if (s.length < 2) return;
     let i = 0;
     const go = n => { i = (n + s.length) % s.length; s.forEach((x, k) => { x.classList.toggle("on", k === i); x.setAttribute("aria-hidden", k !== i); }); d.forEach((x, k) => x.classList.toggle("on", k === i)); };
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -254,8 +310,11 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   function observe() { $$(".rv").forEach(el => io.observe(el)); }
 
-  /* ---------- drawer & search ---------- */
-  $("#drawerBody").innerHTML = D.groups.map(g => `<h4>${g.name}</h4>${cats.filter(c => c.group === g.id).map(c => `<a href="#${c.id}"><img src="${c.hero}" alt="">${esc(c.short || c.name)}</a>`).join("")}`).join("")
+  /* ---------- header nav, drawer & search ---------- */
+  $("#catnav").innerHTML = `<a href="#collections">All products</a>`
+    + liveGroups().filter(g => g.id !== "hardware" || firstOfGroup("hardware")).map(g => `<a href="${groupHref(g.id)}">${esc(g.name)}</a>`).join("")
+    + `<a href="#about">About Pyrox</a>`;
+  $("#drawerBody").innerHTML = D.groups.filter(g => cats.some(c => c.group === g.id)).map(g => `<h4>${esc(g.name)}</h4>${cats.filter(c => c.group === g.id).map(c => `<a href="#${esc(c.id)}"><img src="${esc(c.hero)}" alt="">${esc(c.short || c.name)}</a>`).join("")}`).join("")
     + `<h4>Pyrox</h4><a href="#collections">All products</a><a href="#about">About Pyrox</a><a href="#contact">Request a quote</a>`;
   const scrim = $("#scrim");
   function closeAll() {
@@ -347,9 +406,10 @@
   });
 
   /* ---------- static bits ---------- */
-  const fl = c => `<li><a href="#${c.id}">${esc(c.short || c.name)}</a></li>`;
-  $("#footProducts").innerHTML = cats.slice(0, 8).map(fl).join("");
-  $("#footProducts2").innerHTML = cats.slice(8).map(fl).join("");
+  const fl = c => `<li><a href="#${esc(c.id)}">${esc(c.short || c.name)}</a></li>`;
+  const half = Math.ceil(cats.length / 2);
+  $("#footProducts").innerHTML = cats.slice(0, half).map(fl).join("");
+  $("#footProducts2").innerHTML = cats.slice(half).map(fl).join("");
   $("#yr").textContent = new Date().getFullYear();
   const icons = [
     '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>',
@@ -357,18 +417,26 @@
     '<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18"/><circle cx="15" cy="12" r="1"/></svg>',
     '<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>'
   ];
-  $("#svc").innerHTML = D.services.map((s, i) => `<div class="svc">${icons[i]}<h3>${s.t}</h3><p>${s.d}</p><a class="ulink" href="${s.href}">${s.a}</a></div>`).join("");
+  $("#svc").innerHTML = D.services.map((s, i) => `<div class="svc">${icons[i % icons.length]}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><a class="ulink" href="${link(s.href)}">${esc(s.a)}</a></div>`).join("");
 
   let pi = 0;
-  const showPromo = n => { pi = (n + D.announcements.length) % D.announcements.length; const p = $("#promoText"); p.style.opacity = 0; setTimeout(() => { p.textContent = D.announcements[pi]; p.style.opacity = 1; }, 250); };
+  const ann = D.announcements.length ? D.announcements : ["Technology for a safer way out"];
+  $("#promoText").textContent = ann[0];
+  const showPromo = n => { pi = (n + ann.length) % ann.length; const p = $("#promoText"); p.style.opacity = 0; setTimeout(() => { p.textContent = ann[pi]; p.style.opacity = 1; }, 250); };
   $("#promoPrev").onclick = () => showPromo(pi - 1);
   $("#promoNext").onclick = () => showPromo(pi + 1);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => showPromo(pi + 1), 5000);
 
   addEventListener("scroll", () => $("#top").classList.toggle("scrolled", scrollY > 10), { passive: true });
   addEventListener("hashchange", render);
-  addEventListener("claude:export", e => e.detail?.setRows?.("#app", all.map(it => ({ Product: it.name, Rating: it.rating || it.note, Summary: it.lead || "" }))));
 
   $("#bagCount").textContent = list.length;
   render();
 }
+
+loadContent()
+  .then(({ content, preview, note }) => start(content, { preview, note }))
+  .catch(err => {
+    console.error(err);
+    document.getElementById("app").innerHTML = '<section class="sec"><p class="empty-note">The page could not load. Please refresh.</p></section>';
+  });
