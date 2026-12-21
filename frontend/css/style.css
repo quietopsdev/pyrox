@@ -22,8 +22,9 @@ h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
 .promo-btn{background:none;border:0;color:#fff;font-size:20px;width:36px;height:36px}
 
 /* header */
-.top{position:sticky;top:0;z-index:40;background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--pad) 0;border-bottom:1px solid var(--line);transition:box-shadow .3s}
-.top.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.top{position:sticky;top:0;z-index:40;background:var(--black);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--pad) 0;border-top:1px solid #2a2a2a;border-bottom:1px solid #2a2a2a;transition:box-shadow .3s}
+.top.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.top .icon-btn{color:#fff}
 .top-l,.top-r{display:flex;align-items:center;gap:6px}
 .top-r{justify-content:flex-end}
 .logo img{height:clamp(22px,3vw,30px);width:auto}
@@ -34,7 +35,7 @@ h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
 @keyframes bump{50%{transform:scale(1.35)}}
 .catnav{grid-column:1/-1;display:flex;justify-content:center;gap:clamp(14px,3vw,40px);overflow-x:auto;padding:12px 0 0;scrollbar-width:none}
 .catnav a{flex:none;font-size:13px;font-weight:500;padding:6px 0 12px;border-bottom:2px solid transparent;transition:border-color .2s}
-.catnav a:hover,.catnav a.on{border-color:var(--ink)}
+.catnav a:hover,.catnav a.on{border-color:var(--lime)}
 @media(max-width:720px){.catnav{justify-content:flex-start}}
 
 /* drawer */

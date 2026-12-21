@@ -63,7 +63,7 @@ GitHub → your photo → **Settings** → **Developer settings** → **Personal
 **2. Add environment variables** in Vercel → project → **Settings** → **Environment Variables**
 (environment: Production):
 - `GITHUB_TOKEN`: the token from step 1
-- `GITHUB_REPO`: `hitengupta44-oss/pyrox`
+- `GITHUB_REPO`: `quietopsdev/pyrox`
 - `ADMIN_EMAIL`: the admin's email
 - `ADMIN_PASSWORD`: a strong password (12+ characters)
 - `SESSION_SECRET`: any long random text, 32+ characters

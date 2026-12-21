@@ -29,7 +29,7 @@ const inRepo = rel => (ROOT ? `${ROOT}/${rel}` : rel);
 export function storageProblem() {
   if (LOCAL) return "";
   if (!TOKEN) return "GITHUB_TOKEN is not set. In Vercel → Settings → Environment Variables, add a GitHub token with Contents: Read and write access to the repository, then redeploy.";
-  if (!REPO) return "GITHUB_REPO is not set. Add it in Vercel → Settings → Environment Variables as owner/repository (for example hitengupta44-oss/pyrox), then redeploy.";
+  if (!REPO) return "GITHUB_REPO is not set. Add it in Vercel → Settings → Environment Variables as owner/repository (for example quietopsdev/pyrox), then redeploy.";
   return "";
 }
 export const storageReady = () => !storageProblem();
