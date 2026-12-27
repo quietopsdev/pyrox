@@ -192,8 +192,8 @@
     $("#pvPublish").disabled = $("#publishBtn").disabled;
   }
 
-  function card({ key, img, title, sub, badge, main, del, editLabel = "Edit", emptyText }) {
-    return `<article class="card${main ? " main" : ""}" data-key="${esc(key)}" data-search="${esc((title + " " + sub).toLowerCase())}">
+  function card({ key, search = "", img, title, sub, badge, main, del, editLabel = "Edit", emptyText }) {
+    return `<article class="card${main ? " main" : ""}" data-key="${esc(key)}" data-search="${esc((title + " " + sub + " " + search).toLowerCase())}">
       <div class="thumb">${img ? `<img loading="lazy" src="${esc(src(img))}" alt="">` : `<div class="none">${esc(emptyText || "No image")}</div>`}
         ${badge ? `<span class="badge">${esc(badge)}</span>` : ""}${busyKey === key ? `<div class="busy">Uploading…</div>` : ""}</div>
       <div class="cap"><b>${esc(title)}</b><span>${esc(sub)}</span></div>
@@ -279,8 +279,8 @@
     });
     groups.push(`<section class="group"><h2>Products</h2><p class="muted">The black-framed card is each product's main image.</p>${prodHtml.join("") || `<p class="empty">All products are deleted.</p>`}</section>`);
 
-    // Hardware
-    const hwCards = draft.hardware.map(h => {
+    // Hardware, grouped by type like on the website
+    const hwCard = h => {
       const b = base.hardware.find(x => x.id === h.id);
       const key = `hw:${h.id}`;
       actions.set(key, {
@@ -289,11 +289,13 @@
         img: h.img,
         confirm: { title: `Delete “${h.name}”?`, text: `Removes “${h.name}” and its information from the hardware range on the website.`, ok: "Delete item" }
       });
-      return card({ key, img: h.img, title: h.name, sub: h.note, badge: b && b.img !== h.img ? "Replaced" : "", del: true });
-    });
-    groups.push(`<section class="group"><h2>Exit hardware</h2><p class="muted">Items shown in the hardware range.</p>${hwCards.length ? `<div class="grid">${hwCards.join("")}</div>` : `<p class="empty">All hardware items are deleted.</p>`}</section>`);
+      return card({ key, search: h.type, img: h.img, title: h.name, sub: h.note, badge: b && b.img !== h.img ? "Replaced" : "", del: true });
+    };
+    const hwHtml = hardwareTypes().map(([t, items]) => `<div class="hwt"><h3>${esc(t)}</h3><div class="grid">${items.map(hwCard).join("")}</div></div>`).join("");
+    groups.push(`<section class="group"><h2>Exit hardware</h2><p class="muted">Items shown in the hardware range.</p>${hwHtml || `<p class="empty">All hardware items are deleted.</p>`}</section>`);
 
     $("#groups").innerHTML = groups.join("");
+    renderMenus();
     applyFilter();
 
     // Pending changes
@@ -302,10 +304,85 @@
     renderStatus();
   }
 
+  function hardwareTypes() {
+    const m = new Map();
+    draft.hardware.forEach(h => { const t = h.type || "More hardware"; m.set(t, [...(m.get(t) || []), h]); });
+    return [...m];
+  }
+
+  /* ---------- jump menus: every image, grouped like the website's top bar ---------- */
+  let openMenu = "", megaTimer;
+  function renderMenus() {
+    const row = (key, img, name) => `<button class="m-row" data-jump="${esc(key)}">${img ? `<img loading="lazy" src="${esc(src(img))}" alt="">` : "<i></i>"}<span>${esc(name)}</span></button>`;
+    const col = (title, rows) => rows.length ? `<div class="m-col"><h3>${esc(title)}</h3>${rows.join("")}</div>` : "";
+    const products = g => draft.categories.filter(c => c.group === g).map(c => row(`product:${c.id}`, c.hero, c.short || c.name));
+    const sections = Object.entries(draft.sections);
+    const menus = [
+      { id: "all", name: "All products", html: draft.groups.map(g => col(g.name, products(g.id))).join("") },
+      { id: "pages", name: "Home & pages", html: col("Home page slideshow", draft.slides.map(s => row(`slide:${s.id}`, s.img, s.title)))
+        + col("Home page sections", sections.filter(([k]) => !/Hero$/.test(k)).map(([k, s]) => row(`section:${k}`, s.img, s.label)))
+        + col("Page headers", sections.filter(([k]) => /Hero$/.test(k)).map(([k, s]) => row(`section:${k}`, s.img, s.label))) },
+      ...draft.groups.map(g => ({ id: `g-${g.id}`, name: g.name, html: col(g.name, products(g.id))
+        + (g.id === "hardware" ? hardwareTypes().map(([t, items]) => col(t, items.map(h => row(`hw:${h.id}`, h.img, h.name)))).join("") : "") }))
+    ].filter(m => m.html);
+    $("#anav").innerHTML = menus.map(m => `<button data-menu="${esc(m.id)}" aria-expanded="false" aria-controls="mega">${esc(m.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>`).join("");
+    $("#mega").innerHTML = menus.map(m => `<div class="m-panel" data-panel="${esc(m.id)}" hidden><div class="m-flow">${m.html}</div></div>`).join("");
+    openMenu = ""; $("#mega").hidden = true;
+  }
+  function setMenu(id) {
+    clearTimeout(megaTimer);
+    if (id === openMenu) return;
+    openMenu = id;
+    const mega = $("#mega");
+    mega.hidden = !id;
+    document.querySelectorAll(".m-panel").forEach(p => { p.hidden = p.dataset.panel !== id; });
+    document.querySelectorAll("#anav button").forEach(b => b.setAttribute("aria-expanded", b.dataset.menu === id));
+    if (id) { mega.style.maxHeight = `${Math.max(240, innerHeight - $(".bar").getBoundingClientRect().bottom)}px`; mega.scrollTop = 0; }
+  }
+  function jumpTo(key) {
+    setMenu("");
+    $("#filter").value = ""; applyFilter();
+    const el = document.querySelector(`#groups .card[data-key="${key}"]`);
+    if (!el) return;
+    document.querySelectorAll(".card.hit").forEach(c => c.classList.remove("hit"));
+    el.classList.add("hit");
+    el.scrollIntoView({ block: "center" });
+    el.querySelector("[data-act=edit]").focus({ preventScroll: true });
+  }
+  {
+    const bar = $(".bar");
+    let hovered = ""; // opened by the mouse resting on it: a click then keeps it open
+    bar.addEventListener("pointerover", e => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(megaTimer);
+      if (e.target.closest("#mega")) return;
+      const id = e.target.closest("[data-menu]")?.dataset.menu || "";
+      if (id !== openMenu) megaTimer = setTimeout(() => { hovered = id; setMenu(id); }, 130);
+    });
+    bar.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { clearTimeout(megaTimer); megaTimer = setTimeout(() => setMenu(""), 250); } });
+    $("#anav").addEventListener("click", e => {
+      const id = e.target.closest("[data-menu]")?.dataset.menu;
+      if (!id) return;
+      const keep = hovered === id && openMenu === id;
+      hovered = "";
+      setMenu(openMenu === id && !keep ? "" : id);
+      if (e.detail === 0 && openMenu) document.querySelector(".m-panel:not([hidden]) .m-row")?.focus();
+    });
+    $("#mega").addEventListener("click", e => { const b = e.target.closest("[data-jump]"); if (b) jumpTo(b.dataset.jump); });
+    bar.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || !openMenu) return;
+      document.querySelector(`#anav [data-menu="${openMenu}"]`).focus();
+      setMenu("");
+    });
+    bar.addEventListener("focusout", e => { if (openMenu && e.relatedTarget && !bar.contains(e.relatedTarget)) setMenu(""); });
+    addEventListener("pointerdown", e => { if (openMenu && !bar.contains(e.target)) setMenu(""); });
+  }
+
   function applyFilter() {
     const q = $("#filter").value.trim().toLowerCase();
     document.querySelectorAll("#groups .product").forEach(el => { el.hidden = Boolean(q) && !el.dataset.search.includes(q); });
-    document.querySelectorAll("#groups .group > .grid > .card").forEach(el => { el.hidden = Boolean(q) && !el.dataset.search.includes(q); });
+    document.querySelectorAll("#groups .group > .grid > .card, #groups .hwt .card").forEach(el => { el.hidden = Boolean(q) && !el.dataset.search.includes(q); });
+    document.querySelectorAll("#groups .hwt").forEach(el => { el.hidden = !el.querySelector(".card:not([hidden])"); });
   }
   $("#filter").addEventListener("input", applyFilter);
 
