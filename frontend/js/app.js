@@ -104,21 +104,29 @@ function start(D, meta) {
   }
 
   /* ---------- pieces ---------- */
+  // A hardware item opens the hardware page at that item.
+  const itemHref = it => (it.kind === "hw" && !byId["panic-exit-devices"] ? "#collections" : `#${esc(it.id)}`);
   const card = it => `
-    <article class="card">
+    <article class="card"${it.kind === "hw" ? ` data-hw="${esc(it.id)}"` : ""}>
       <button class="fav ${inList(it.id) ? "on" : ""}" data-fav="${esc(it.id)}" aria-pressed="${inList(it.id)}" aria-label="Add ${esc(it.name)} to enquiry">${heart}</button>
-      <a href="${it.kind === "hw" ? link("#panic-exit-devices") : `#${esc(it.id)}`}">
+      <a href="${itemHref(it)}">
         <div class="ph"><img loading="lazy" src="${esc(it.hero)}" alt="${esc(it.name)}"></div>
         <div class="info"><h3>${esc(it.short || it.name)}</h3><div class="meta">${esc(it.rating || it.note)}</div></div>
       </a>
     </article>`;
   const chip = c => `<a class="chip" href="#${esc(c.id)}"><img loading="lazy" src="${esc(c.hero)}" alt="">${esc(c.short || c.name)}</a>`;
   const carousel = (id, items) => `
-    <div class="car-wrap"><div class="car" id="${id}" tabindex="0" aria-label="Products">${items.map(card).join("")}</div>
+    <div class="car-wrap"><div class="car${items.some(i => i.kind === "hw") ? " hw" : ""}" id="${id}" tabindex="0" aria-label="Products">${items.map(card).join("")}</div>
     <div class="car-nav"><button data-car="${id}" data-dir="-1" aria-label="Previous">‹</button><button data-car="${id}" data-dir="1" aria-label="Next">›</button></div></div>`;
   const groupItems = g => (g === "hardware"
     ? [byId["panic-exit-devices"], ...D.hardware.map(h => byId[h.id])]
     : cats.filter(c => c.group === g).map(c => byId[c.id])).filter(Boolean);
+  // Hardware items in catalogue order, grouped by type.
+  const hardwareTypes = () => {
+    const m = new Map();
+    D.hardware.forEach(h => { const t = h.type || "More hardware"; m.set(t, [...(m.get(t) || []), byId[h.id]]); });
+    return [...m];
+  };
   const liveGroups = () => D.groups.filter(g => groupItems(g.id).length);
   const pageHero = (img, inner, style = "") =>
     `<section class="c-hero${img ? "" : " noimg"}"${style}>${img ? `<img src="${esc(img)}" alt="">` : ""}<div class="txt">${inner}</div></section>`;
@@ -185,7 +193,7 @@ function start(D, meta) {
     const groups = liveGroups();
     return `
     ${pageHero(sec.collectionsHero?.img, `<div class="crumbs"><a href="#">Home</a> / All products</div><h1>All collections</h1><p>Fire doors, specialist doors, smoke protection and exit hardware.</p>`, ' style="height:min(50vh,460px)"')}
-    ${groups.length ? groups.map(g => `<section class="sec rv"><div class="sec-h"><h2>${esc(g.name)}</h2></div><div class="tiles">${groupItems(g.id).map(card).join("")}</div></section>`).join("")
+    ${groups.length ? groups.map(g => `<section class="sec rv"><div class="sec-h"><h2>${esc(g.name)}</h2></div><div class="tiles${g.id === "hardware" ? " hw" : ""}">${groupItems(g.id).map(card).join("")}</div></section>`).join("")
       : `<section class="sec"><p class="empty-note">No products are listed at the moment.</p></section>`}`;
   }
 
@@ -221,9 +229,9 @@ function start(D, meta) {
     </section>
 
     ${pics.length > 1 ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>In place</h2></div>
-      <div class="gallery">${pics.map((g, i) => `<button data-lb="${i}" aria-label="Open image ${i + 1}"><img loading="lazy" src="${esc(g)}" alt="${esc(c.name)} installation ${i + 1}"></button>`).join("")}</div></section>` : ""}
+      <div class="gallery${c.id === "panic-exit-devices" ? " hw" : ""}">${pics.map((g, i) => `<button data-lb="${i}" aria-label="Open image ${i + 1}"><img loading="lazy" src="${esc(g)}" alt="${esc(c.name)} installation ${i + 1}"></button>`).join("")}</div></section>` : ""}
 
-    ${c.id === "panic-exit-devices" && D.hardware.length ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>Hardware range</h2></div><div class="tiles">${D.hardware.map(h => card(byId[h.id])).join("")}</div></section>` : ""}
+    ${c.id === "panic-exit-devices" && D.hardware.length ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>Hardware range</h2></div>${hardwareTypes().map(([t, items]) => `<h3 class="hw-type">${esc(t)}</h3><div class="tiles">${items.map(card).join("")}</div>`).join("")}</section>` : ""}
 
     ${others.length ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>You may also like</h2></div>${carousel("car3", others)}</section>` : ""}`;
   }
@@ -281,9 +289,12 @@ function start(D, meta) {
   const route = () => { const h = decodeURIComponent(location.hash.slice(1)); return h === "enquiry" ? "contact" : h; };
   let timer;
   function render() {
-    const r = route();
+    const wanted = route();
+    const hw = byId[wanted]?.kind === "hw" && byId["panic-exit-devices"] ? wanted : "";
+    const r = hw ? "panic-exit-devices" : wanted;
     clearInterval(timer);
     closeAll();
+    closeMega();
     let html, title = "Pyrox | Technology for a safer way out";
     if (r === "collections") { html = collections(); title = "All collections | Pyrox"; }
     else if (r === "about") { html = about(); title = "About | Pyrox"; }
@@ -300,6 +311,14 @@ function start(D, meta) {
     if (r === "contact") { renderList(); renderForm(); }
     startHero();
     observe();
+    if (hw) showHardware(hw);
+  }
+  function showHardware(id) {
+    const el = $(`#app .tiles [data-hw="${id}"]`);
+    if (!el) return;
+    el.closest(".rv")?.classList.add("in");
+    el.classList.add("hit");
+    el.scrollIntoView({ block: "center", behavior: "instant" });
   }
 
   function startHero() {
@@ -316,9 +335,75 @@ function start(D, meta) {
   function observe() { $$(".rv").forEach(el => io.observe(el)); }
 
   /* ---------- header nav, drawer & search ---------- */
-  $("#catnav").innerHTML = `<a href="#collections">All products</a>`
-    + liveGroups().filter(g => g.id !== "hardware" || firstOfGroup("hardware")).map(g => `<a href="${groupHref(g.id)}">${esc(g.name)}</a>`).join("")
+  const navGroups = liveGroups().filter(g => g.id !== "hardware" || firstOfGroup("hardware"));
+  const menus = navGroups.length ? [{ id: "all", name: "All products", href: "#collections" }, ...navGroups.map(g => ({ id: g.id, name: g.name, href: groupHref(g.id) }))] : [];
+  const chev = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
+  $("#catnav").innerHTML = (menus.length ? "" : `<a href="#collections">All products</a>`)
+    + menus.map(m => `<span class="nav-i" data-menu="${esc(m.id)}"><a href="${m.href}">${esc(m.name)}</a><button aria-expanded="false" aria-controls="mega" aria-label="Show ${esc(m.name)} menu">${chev}</button></span>`).join("")
     + `<a href="#about">About Pyrox</a>`;
+
+  /* ---------- dropdown menus: products with their pictures ---------- */
+  const mega = $("#mega");
+  const megaCard = it => `<a class="m-card" href="${itemHref(it)}"><span class="m-pic"><img loading="lazy" src="${esc(it.hero)}" alt=""></span><b>${esc(it.short || it.name)}</b><small>${esc(it.rating || it.note)}</small></a>`;
+  const megaRow = it => `<a class="m-row" href="${itemHref(it)}"><img loading="lazy" src="${esc(it.hero)}" alt=""><span>${esc(it.short || it.name)}</span></a>`;
+  const megaCol = (title, items) => `<div class="m-col"><h3>${esc(title)}</h3>${items.map(megaRow).join("")}</div>`;
+  function megaBody(m) {
+    if (m.id === "all") return `<div class="m-cols">${navGroups.map(g => (g.id === "hardware"
+      ? megaCol(g.name, [byId["panic-exit-devices"], ...hardwareTypes().map(([t, items]) => ({ ...items[0], name: t }))].filter(Boolean))
+      : megaCol(g.name, groupItems(g.id)))).join("")}</div>`;
+    if (m.id === "hardware") return `<div class="m-cols m-flow">${hardwareTypes().map(([t, items]) => megaCol(t, items)).join("")}</div>`;
+    return `<div class="m-cards">${groupItems(m.id).map(megaCard).join("")}</div>`;
+  }
+  mega.innerHTML = menus.map(m => `<div class="m-panel" data-panel="${esc(m.id)}" hidden>${megaBody(m)}<a class="ulink m-all" href="${m.id === "hardware" ? m.href : "#collections"}">${m.id === "hardware" ? "View all exit hardware" : "View all products"}</a></div>`).join("");
+  let openMenu = "", megaTimer;
+  function setMega(id) {
+    clearTimeout(megaTimer);
+    if (id === openMenu) return;
+    openMenu = id;
+    mega.hidden = !id;
+    $$(".m-panel").forEach(p => { p.hidden = p.dataset.panel !== id; });
+    $$(".nav-i").forEach(n => { const on = n.dataset.menu === id; n.classList.toggle("open", on); n.querySelector("button").setAttribute("aria-expanded", on); });
+    if (id) { mega.style.maxHeight = `${Math.max(200, innerHeight - $("#top").getBoundingClientRect().bottom)}px`; mega.scrollTop = 0; }
+  }
+  function closeMega() { setMega(""); }
+  const top = $("#top");
+  // Mouse: open on hover, with a short delay so crossing the bar does not flicker.
+  top.addEventListener("pointerover", e => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(megaTimer);
+    if (e.target.closest("#mega")) return;
+    const id = e.target.closest(".nav-i")?.dataset.menu || "";
+    if (id !== openMenu) megaTimer = setTimeout(() => setMega(id), 130);
+  });
+  top.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { clearTimeout(megaTimer); megaTimer = setTimeout(closeMega, 250); } });
+  // Touch: a tap on the name or the arrow opens the menu. Mouse click on the name goes to the page.
+  let lastPointer = "mouse";
+  addEventListener("pointerdown", e => { lastPointer = e.pointerType; if (openMenu && !top.contains(e.target)) closeMega(); }, true);
+  $("#catnav").addEventListener("click", e => {
+    const item = e.target.closest(".nav-i");
+    if (!item) { closeMega(); return; }
+    const id = item.dataset.menu, byKey = e.detail === 0, arrow = e.target.closest("button");
+    if (!arrow && (byKey || lastPointer === "mouse")) { closeMega(); return; }
+    e.preventDefault();
+    if (arrow && !byKey && lastPointer === "mouse") { setMega(id); return; }
+    setMega(openMenu === id ? "" : id);
+    if (byKey && openMenu) focusMega();
+  });
+  const focusMega = () => mega.querySelector(".m-panel:not([hidden]) a")?.focus();
+  top.addEventListener("keydown", e => {
+    const item = e.target.closest(".nav-i");
+    if (e.key === "ArrowDown" && item) { e.preventDefault(); setMega(item.dataset.menu); focusMega(); }
+    if (e.key === "Escape" && openMenu) { const b = $(`.nav-i[data-menu="${openMenu}"] button`); if (mega.contains(document.activeElement)) b.focus(); closeMega(); }
+  });
+  top.addEventListener("focusout", e => { if (openMenu && e.relatedTarget && !top.contains(e.relatedTarget)) closeMega(); });
+  mega.addEventListener("click", e => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    closeMega();
+    if (a.getAttribute("href") === location.hash) { e.preventDefault(); render(); } // already on this page
+  });
+  let winW = innerWidth; // ignore height-only changes: phones resize when the address bar hides
+  addEventListener("resize", () => { if (innerWidth !== winW) { winW = innerWidth; closeMega(); } });
   $("#drawerBody").innerHTML = D.groups.filter(g => cats.some(c => c.group === g.id)).map(g => `<h4>${esc(g.name)}</h4>${cats.filter(c => c.group === g.id).map(c => `<a href="#${esc(c.id)}"><img src="${esc(c.hero)}" alt="">${esc(c.short || c.name)}</a>`).join("")}`).join("")
     + `<h4>Pyrox</h4><a href="#collections">All products</a><a href="#about">About Pyrox</a><a href="#contact">Request a quote</a>`;
   const scrim = $("#scrim");
@@ -326,7 +411,7 @@ function start(D, meta) {
     ["#drawer", "#search"].forEach(s => { $(s).classList.remove("open"); $(s).setAttribute("aria-hidden", "true"); });
     scrim.classList.remove("on"); $("#menuBtn").setAttribute("aria-expanded", "false");
   }
-  function openPanel(s) { closeAll(); $(s).classList.add("open"); $(s).setAttribute("aria-hidden", "false"); scrim.classList.add("on"); }
+  function openPanel(s) { closeAll(); closeMega(); $(s).classList.add("open"); $(s).setAttribute("aria-hidden", "false"); scrim.classList.add("on"); }
   $("#menuBtn").onclick = () => { openPanel("#drawer"); $("#menuBtn").setAttribute("aria-expanded", "true"); };
   $("#drawerClose").onclick = closeAll;
   $("#searchBtn").onclick = () => { openPanel("#search"); search(); setTimeout(() => $("#q").focus(), 300); };

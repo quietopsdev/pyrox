@@ -278,7 +278,8 @@
         "PV-1/90-K-Z with pivot door",
         "PV-90-K-T telescopic",
         "PV-2/90-K double-leaf",
-        "EI120 single-leaf"
+        "PV-1/120-K single-leaf",
+        "PV-2/120-K double-leaf"
       ],
       "specs": [
         [
@@ -631,19 +632,22 @@
       "rating": "EN series",
       "hero": "assets/img/panic-hero.jpg",
       "gallery": [
-        "assets/img/crossbar.jpg",
-        "assets/img/touchbar.jpg",
-        "assets/img/hinge.jpg",
-        "assets/img/closer-1.jpg",
-        "assets/img/closer-2.jpg"
+        "assets/img/hw-en350.jpg",
+        "assets/img/hw-en450.jpg",
+        "assets/img/hw-ena010.jpg",
+        "assets/img/hw-butt-hinge.jpg",
+        "assets/img/hw-ens300.jpg",
+        "assets/img/hw-closer-901.jpg"
       ],
       "lead": "Cross bars, touch bars, trims, hinges and closers for fire-rated doors.",
       "body": "Fire-rated accessories that complete every Pyrox door: push bars and touch bars for single and double doors, stainless trims, heavy-duty hinges and ANSI grade 1 closers.",
       "models": [
         "EN350 / EN500 / EN550 cross bar",
         "EN401 / EN402 / EN406 / EN407 touch bar",
-        "ENCMP463 concealed",
-        "ENA trims",
+        "EN450 heavy duty",
+        "ENCMP463 concealed / ENCMP466",
+        "ENA lever and plate trims",
+        "Butt hinges",
         "ENS concealed hinges",
         "Surface door closers"
       ],
@@ -675,38 +679,233 @@
     {
       "id": "en350",
       "name": "Cross Bar Exit Device EN350",
+      "type": "Cross bar exit devices",
       "note": "Push bar 850 mm · rods to 3048 mm",
-      "img": "assets/img/crossbar.jpg"
+      "img": "assets/img/hw-en350.jpg"
+    },
+    {
+      "id": "en500",
+      "name": "Cross Bar Exit Device EN500",
+      "type": "Cross bar exit devices",
+      "note": "Push bar 850 or 1100 mm · rods to 3048 mm",
+      "img": "assets/img/hw-en500.jpg"
+    },
+    {
+      "id": "en550",
+      "name": "Cross Bar Exit Device EN550",
+      "type": "Cross bar exit devices",
+      "note": "Doors up to 1220 × 2440 mm",
+      "img": "assets/img/hw-en550.jpg"
     },
     {
       "id": "en401",
       "name": "Touch Bar Exit Device EN401",
+      "type": "Touch bar exit devices",
       "note": "Half length · non-handed",
-      "img": "assets/img/touchbar.jpg"
+      "img": "assets/img/hw-en401.jpg"
+    },
+    {
+      "id": "en406",
+      "name": "Touch Bar Exit Device EN406",
+      "type": "Touch bar exit devices",
+      "note": "Half length · non-handed",
+      "img": "assets/img/hw-en406.jpg"
     },
     {
       "id": "en402",
       "name": "Touch Bar Exit Device EN402",
-      "note": "Full length · stainless steel",
-      "img": "assets/img/touchbar.jpg"
+      "type": "Touch bar exit devices",
+      "note": "Full length · non-handed",
+      "img": "assets/img/hw-en402.jpg"
+    },
+    {
+      "id": "en407",
+      "name": "Touch Bar Exit Device EN407",
+      "type": "Touch bar exit devices",
+      "note": "Full length · non-handed",
+      "img": "assets/img/hw-en407.jpg"
+    },
+    {
+      "id": "en450",
+      "name": "Heavy Duty Panic Device EN450",
+      "type": "Touch bar exit devices",
+      "note": "Half length · modular · anti-thrust latch",
+      "img": "assets/img/hw-en450.jpg"
+    },
+    {
+      "id": "encmp463",
+      "name": "Concealed Touch Bar ENCMP463",
+      "type": "Touch bar exit devices",
+      "note": "Half length · concealed",
+      "img": "assets/img/hw-encmp463.jpg"
+    },
+    {
+      "id": "encmp466",
+      "name": "Touch Bar ENCMP466",
+      "type": "Touch bar exit devices",
+      "note": "Half length · less bottom rod",
+      "img": "assets/img/hw-encmp466.jpg"
+    },
+    {
+      "id": "ena004",
+      "name": "Lever Trim ENA004 / 004B",
+      "type": "Lever & rose trims",
+      "note": "Stainless steel 316",
+      "img": "assets/img/hw-ena004.jpg"
+    },
+    {
+      "id": "ena006",
+      "name": "Knob Trim ENA006",
+      "type": "Lever & rose trims",
+      "note": "Stainless steel 316",
+      "img": "assets/img/hw-ena006.jpg"
+    },
+    {
+      "id": "ena104",
+      "name": "Lever Trim ENA104 / ENA014",
+      "type": "Lever & rose trims",
+      "note": "Stainless steel 316",
+      "img": "assets/img/hw-ena104.jpg"
+    },
+    {
+      "id": "ena008",
+      "name": "Plate Trim ENA008",
+      "type": "Plate trims",
+      "note": "Doors 44–50 mm · cylinder changeable on site",
+      "img": "assets/img/hw-ena008.jpg"
+    },
+    {
+      "id": "ena010",
+      "name": "Plate Trim ENA010",
+      "type": "Plate trims",
+      "note": "Doors 44–50 mm · cylinder changeable on site",
+      "img": "assets/img/hw-ena010.jpg"
+    },
+    {
+      "id": "ena012",
+      "name": "Plate Trim ENA012",
+      "type": "Plate trims",
+      "note": "For narrow stile doors · 44–50 mm",
+      "img": "assets/img/hw-ena012.jpg"
+    },
+    {
+      "id": "ena112",
+      "name": "Plate Trim ENA112",
+      "type": "Plate trims",
+      "note": "For narrow stile doors · 44–50 mm",
+      "img": "assets/img/hw-ena112.jpg"
+    },
+    {
+      "id": "ena401",
+      "name": "Plate Trim ENA401",
+      "type": "Plate trims",
+      "note": "Doors 44–50 mm · cylinder changeable on site",
+      "img": "assets/img/hw-ena401.jpg"
+    },
+    {
+      "id": "ena410",
+      "name": "Plate Trim ENA410",
+      "type": "Plate trims",
+      "note": "Doors 44–50 mm · cylinder changeable on site",
+      "img": "assets/img/hw-ena410.jpg"
     },
     {
       "id": "hinge",
-      "name": "Fire-Rated Butt Hinges",
-      "note": "Stainless steel · PVD optional",
-      "img": "assets/img/hinge.jpg"
+      "name": "Butt Hinges 5040 / 5035 / 5030",
+      "type": "Butt hinges",
+      "note": "504030-2BB · 503530-2BB · 503030-2BB",
+      "img": "assets/img/hw-butt-hinge.jpg"
     },
     {
-      "id": "c5054",
-      "name": "Surface Door Closer 5054",
-      "note": "Power size 4 · ANSI grade 1",
-      "img": "assets/img/closer-1.jpg"
+      "id": "hinge-45",
+      "name": "Butt Hinges 4545 / 4540",
+      "type": "Butt hinges",
+      "note": "454530-2BB · 454030-2BB",
+      "img": "assets/img/hw-butt-hinge.jpg"
+    },
+    {
+      "id": "hinge-40",
+      "name": "Butt Hinges 4040 / 4035 / 4030",
+      "type": "Butt hinges",
+      "note": "404030-2BB · 403530-2BB · 403030-2BB",
+      "img": "assets/img/hw-butt-hinge.jpg"
+    },
+    {
+      "id": "ens300",
+      "name": "Concealed Hinge ENS300",
+      "type": "Concealed hinges",
+      "note": "300 kg · 240 mm · opens to 180°",
+      "img": "assets/img/hw-ens300.jpg"
+    },
+    {
+      "id": "ens310",
+      "name": "Concealed Hinge ENS310",
+      "type": "Concealed hinges",
+      "note": "200 kg · 240 mm · opens to 180°",
+      "img": "assets/img/hw-ens310.jpg"
+    },
+    {
+      "id": "ens320",
+      "name": "Concealed Hinge ENS320",
+      "type": "Concealed hinges",
+      "note": "120 kg · 180 mm · opens to 180°",
+      "img": "assets/img/hw-ens320.jpg"
+    },
+    {
+      "id": "ens340",
+      "name": "Concealed Hinge ENS340",
+      "type": "Concealed hinges",
+      "note": "113 kg, double weight 147 kg · 160 mm",
+      "img": "assets/img/hw-ens340.jpg"
+    },
+    {
+      "id": "ens350",
+      "name": "Concealed Hinge ENS350",
+      "type": "Concealed hinges",
+      "note": "80 kg · 240 mm · opens to 180°",
+      "img": "assets/img/hw-ens350.jpg"
     },
     {
       "id": "c504",
-      "name": "Surface Door Closer 504",
-      "note": "Power #2–#4 · adjustable back check",
-      "img": "assets/img/closer-2.jpg"
+      "name": "Surface Door Closer 504 Series",
+      "type": "Door closers",
+      "note": "Power #2–#4 · ANSI grade 1",
+      "img": "assets/img/hw-closer-504.jpg"
+    },
+    {
+      "id": "c5054",
+      "name": "Surface Door Closer 505 Series",
+      "type": "Door closers",
+      "note": "Power #4, #5, #1–4, #2–5, #3–6 · ANSI grade 1",
+      "img": "assets/img/hw-closer-505.jpg"
+    },
+    {
+      "id": "c602",
+      "name": "Surface Door Closer 602-5BW",
+      "type": "Door closers",
+      "note": "Power 1–5 or 1–6 · ANSI grade 1",
+      "img": "assets/img/hw-closer-602.jpg"
+    },
+    {
+      "id": "c901s",
+      "name": "Surface Door Closer 901-6BWS / CWS",
+      "type": "Door closers",
+      "note": "Power 1–6 · ANSI grade 1",
+      "img": "assets/img/hw-closer-901s.jpg"
+    },
+    {
+      "id": "c901",
+      "name": "Surface Door Closer 901-6BW / CW",
+      "type": "Door closers",
+      "note": "Power 1–6, 1–4, 2–5, 3–6 · ANSI grade 1",
+      "img": "assets/img/hw-closer-901.jpg"
+    },
+    {
+      "id": "ab001",
+      "name": "Surface Door Closer AB001",
+      "type": "Door closers",
+      "note": "Cast iron · power 1–6 · ANSI grade 1",
+      "img": "assets/img/hw-closer-ab001.jpg"
     }
   ],
   "services": [
