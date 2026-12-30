@@ -297,3 +297,15 @@ h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ---------- drawings, group menus ---------- */
+.catnav{justify-content:safe center;gap:clamp(8px,1.2vw,26px)}
+.card.art .ph{background:#f3f4f1}
+.card.art .ph img{object-fit:contain}
+.arts .card.art .ph{aspect-ratio:4/3}
+.c-art{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f3f4f1;margin-bottom:28px}
+.drawer details{border-bottom:1px solid var(--line)}
+.drawer summary{padding:14px 0;font-size:15px;font-weight:500;cursor:pointer}
+.c-hero.noimg{min-height:0;height:min(42vh,320px)!important}
+.chips{justify-content:safe center;gap:clamp(12px,1.4vw,22px)}
+.chip{width:clamp(104px,8vw,126px)}

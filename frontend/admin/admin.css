@@ -135,3 +135,5 @@ input:focus,select:focus{outline:none;border-color:#000}
 
 @media(max-width:720px){.hide-sm{display:none}.status{order:3;flex-basis:100%}.bar{position:relative}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.anav{gap:clamp(10px,1.1vw,30px)}
+.anav button{font-size:13px;gap:6px}

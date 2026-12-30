@@ -275,7 +275,7 @@
         });
         cards.push(card({ key, img: u, title: `Gallery photo ${i + 1}`, sub: p.short || p.name, badge: b && !b.gallery.includes(u) ? "New" : "", del: true }));
       });
-      return `<div class="product" data-search="${esc((p.name + " " + group).toLowerCase())}"><div class="product-h"><h3>${esc(p.name)}</h3><span class="muted small">${esc(group)} · ${esc(p.rating)}</span></div><div class="grid">${cards.join("")}</div></div>`;
+      return `<div class="product" data-search="${esc((p.name + " " + group).toLowerCase())}"><div class="product-h"><h3>${esc(p.name)}</h3><span class="muted small">${esc([group, p.rating].filter(Boolean).join(" · "))}</span></div><div class="grid">${cards.join("")}</div></div>`;
     });
     groups.push(`<section class="group"><h2>Products</h2><p class="muted">The black-framed card is each product's main image.</p>${prodHtml.join("") || `<p class="empty">All products are deleted.</p>`}</section>`);
 
@@ -322,7 +322,7 @@
       { id: "pages", name: "Home & pages", html: col("Home page slideshow", draft.slides.map(s => row(`slide:${s.id}`, s.img, s.title)))
         + col("Home page sections", sections.filter(([k]) => !/Hero$/.test(k)).map(([k, s]) => row(`section:${k}`, s.img, s.label)))
         + col("Page headers", sections.filter(([k]) => /Hero$/.test(k)).map(([k, s]) => row(`section:${k}`, s.img, s.label))) },
-      ...draft.groups.map(g => ({ id: `g-${g.id}`, name: g.name, html: col(g.name, products(g.id))
+      ...draft.groups.map(g => ({ id: `g-${g.id}`, name: g.short || g.name, html: col(g.name, products(g.id))
         + (g.id === "hardware" ? hardwareTypes().map(([t, items]) => col(t, items.map(h => row(`hw:${h.id}`, h.img, h.name)))).join("") : "") }))
     ].filter(m => m.html);
     $("#anav").innerHTML = menus.map(m => `<button data-menu="${esc(m.id)}" aria-expanded="false" aria-controls="mega">${esc(m.name)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>`).join("");
