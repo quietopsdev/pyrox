@@ -330,6 +330,40 @@
       ]
     },
     {
+      "id": "fire-rated-glazed-doors",
+      "name": "Fire-rated glazed doors",
+      "group": "fire",
+      "rating": "",
+      "note": "Offices, corridors, passenger circulation areas",
+      "hero": "assets/img/art-gdoor.webp",
+      "gallery": [],
+      "lead": "Offices, corridors, passenger circulation areas.",
+      "body": "Glazed door sets for busy routes where people need to see who is on the other side. Each set combines frame, glass, seals and self-closing hardware.",
+      "models": [
+        "Single-leaf and double-leaf arrangements",
+        "Self-closing hardware",
+        "Suitable for use with panic exit devices"
+      ],
+      "specs": [
+        [
+          "Typical application",
+          "Offices, corridors, passenger circulation areas"
+        ],
+        [
+          "Fire rating",
+          "On request"
+        ],
+        [
+          "Test standard",
+          "On request"
+        ],
+        [
+          "Sizes",
+          "To project requirements"
+        ]
+      ]
+    },
+    {
       "id": "fire-rated-roller-shutters",
       "name": "Fire-rated roller shutters",
       "group": "fire",
@@ -618,40 +652,6 @@
       ]
     },
     {
-      "id": "fire-rated-glass-doors",
-      "name": "Fire-rated glass doors",
-      "group": "glass",
-      "rating": "",
-      "note": "Passenger and staff circulation areas",
-      "hero": "assets/img/art-gdoor.webp",
-      "gallery": [],
-      "lead": "Passenger and staff circulation areas.",
-      "body": "Glazed door sets for busy routes where people need to see who is on the other side. Each set combines frame, glass, seals and self-closing hardware.",
-      "models": [
-        "Single-leaf and double-leaf arrangements",
-        "Self-closing hardware",
-        "Suitable for use with panic exit devices"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Passenger and staff circulation areas"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
       "id": "fire-rated-glass-walls",
       "name": "Fire-rated glass walls",
       "group": "glass",
@@ -704,74 +704,6 @@
         [
           "Typical application",
           "Fire doors and technical rooms"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-glazed-screens",
-      "name": "Fire-rated glazed screens",
-      "group": "glass",
-      "rating": "",
-      "note": "Terminal and station interiors",
-      "hero": "assets/img/art-screen.webp",
-      "gallery": [],
-      "lead": "Terminal and station interiors.",
-      "body": "Full-height glazed screens for public interiors, with doors, side panels and overhead panels arranged in one continuous elevation.",
-      "models": [
-        "Integrated door openings",
-        "Side and overhead glazing",
-        "Designed for high-traffic public areas"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Terminal and station interiors"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-glazing-frames",
-      "name": "Fire-rated glazing frames",
-      "group": "glass",
-      "rating": "",
-      "note": "Integrated fire-rated wall systems",
-      "hero": "assets/img/art-gframe.webp",
-      "gallery": [],
-      "lead": "Integrated fire-rated wall systems.",
-      "body": "Framing profiles that hold fire-rated glass in place and connect it to the surrounding wall. The insulated core limits heat passing through the frame.",
-      "models": [
-        "Insulated profile core",
-        "Intumescent seals around the glass edge",
-        "Powder-coated finish in RAL colours"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Integrated fire-rated wall systems"
         ],
         [
           "Fire rating",
@@ -1404,18 +1336,18 @@
     },
     {
       "id": "fire-rated-expansion-joint-systems",
-      "name": "Fire-rated expansion joint systems",
+      "name": "Fire-rated expansion joint systems and covers",
       "group": "passive",
       "rating": "",
       "note": "Building movement joints",
       "hero": "assets/img/art-joint.webp",
       "gallery": [],
       "lead": "Building movement joints.",
-      "body": "Flexible seals for the gaps between building sections. They move with the structure while keeping the fire separation in place.",
+      "body": "Flexible seals for the gaps between building sections. They move with the structure while keeping the fire separation in place, and can be finished with a floor or wall cover plate.",
       "models": [
         "For floor, wall and floor-to-wall joints",
         "Follows opening and closing of the joint",
-        "Continuous seal through changes of direction"
+        "Matching expansion joint covers"
       ],
       "specs": [
         [
@@ -1675,40 +1607,6 @@
       ]
     },
     {
-      "id": "fire-rated-access-hatches",
-      "name": "Fire-rated access hatches",
-      "group": "ceilings",
-      "rating": "",
-      "note": "Ceiling and shaft access",
-      "hero": "assets/img/art-hatch.webp",
-      "gallery": [],
-      "lead": "Ceiling and shaft access.",
-      "body": "Hinged hatches for overhead access to services above a fire-rated ceiling or within a shaft, with a flush finish when closed.",
-      "models": [
-        "Drop-down hinged door",
-        "Lockable closing edge",
-        "Tile-ready and paint-ready finishes"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Ceiling and shaft access"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
       "id": "automatic-fire-curtains",
       "name": "Automatic fire curtains",
       "group": "ceilings",
@@ -1795,40 +1693,6 @@
         [
           "Typical application",
           "Separation between building zones"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-expansion-joint-covers",
-      "name": "Fire-rated expansion joint covers",
-      "group": "ceilings",
-      "rating": "",
-      "note": "Floor and wall movement joints",
-      "hero": "assets/img/art-jointcover.webp",
-      "gallery": [],
-      "lead": "Floor and wall movement joints.",
-      "body": "Finished cover plates for movement joints, used together with a fire-rated seal below to give a safe and level surface.",
-      "models": [
-        "For floors, walls and ceilings",
-        "Low-profile plate for foot and trolley traffic",
-        "Works with a fire seal underneath"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Floor and wall movement joints"
         ],
         [
           "Fire rating",
