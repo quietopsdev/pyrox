@@ -1,7 +1,7 @@
 {
   "version": 1,
   "announcements": [
-    "New range: glazing, ventilation, firestopping, cable and façade fire protection",
+    "New: 51 product catalogues to view and download",
     "Fire resistance from EI30 up to EI120 across our door range",
     "Request a quote: build an enquiry list and send it to our team"
   ],
@@ -330,108 +330,6 @@
       ]
     },
     {
-      "id": "fire-rated-glazed-doors",
-      "name": "Fire-rated glazed doors",
-      "group": "fire",
-      "rating": "",
-      "note": "Offices, corridors, passenger circulation areas",
-      "hero": "assets/img/art-gdoor.webp",
-      "gallery": [],
-      "lead": "Offices, corridors, passenger circulation areas.",
-      "body": "Glazed door sets for busy routes where people need to see who is on the other side. Each set combines frame, glass, seals and self-closing hardware.",
-      "models": [
-        "Single-leaf and double-leaf arrangements",
-        "Self-closing hardware",
-        "Suitable for use with panic exit devices"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Offices, corridors, passenger circulation areas"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-roller-shutters",
-      "name": "Fire-rated roller shutters",
-      "group": "fire",
-      "rating": "",
-      "note": "Retail, storage and service-area separation",
-      "hero": "assets/img/art-shutter.webp",
-      "gallery": [],
-      "lead": "Retail, storage and service-area separation.",
-      "body": "A steel curtain that stays coiled above the opening in daily use and lowers to close it when the fire alarm is triggered. It keeps wide openings clear without giving up the fire compartment.",
-      "models": [
-        "Interlocking steel slats running in side guides",
-        "Closing linked to the fire alarm or a local release",
-        "Compact coil housing above the opening"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Retail, storage and service-area separation"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-access-panels",
-      "name": "Fire-rated access panels",
-      "group": "fire",
-      "rating": "",
-      "note": "Ceiling and wall service access",
-      "hero": "assets/img/art-panel.webp",
-      "gallery": [],
-      "lead": "Ceiling and wall service access.",
-      "body": "A hinged or lift-out panel that gives maintenance teams access to services behind a fire-rated wall or ceiling, and closes flush when the work is done.",
-      "models": [
-        "Frame fixed into the wall or ceiling opening",
-        "Perimeter seal around the closing edge",
-        "Tool-operated or key lock options"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Ceiling and wall service access"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
       "id": "fire-cabinet",
       "name": "Fire Cabinet",
       "group": "special",
@@ -618,142 +516,6 @@
       ]
     },
     {
-      "id": "fire-rated-glass-partitions",
-      "name": "Fire-rated glass partitions",
-      "group": "glass",
-      "rating": "",
-      "note": "Offices, control rooms and corridors",
-      "hero": "assets/img/art-partition.webp",
-      "gallery": [],
-      "lead": "Offices, control rooms and corridors.",
-      "body": "Framed glass partitions that divide a floor into fire compartments while keeping daylight and clear sight lines between rooms.",
-      "models": [
-        "Glass, frame and seals supplied as one system",
-        "Straight runs and corners",
-        "Can be combined with matching glass doors"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Offices, control rooms and corridors"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-glass-walls",
-      "name": "Fire-rated glass walls",
-      "group": "glass",
-      "rating": "",
-      "note": "Atriums and internal separation",
-      "hero": "assets/img/art-gwall.webp",
-      "gallery": [],
-      "lead": "Atriums and internal separation.",
-      "body": "Large glazed walls that separate atriums and open floors from the spaces beside them, holding back fire while keeping the building bright and open.",
-      "models": [
-        "Multi-pane framed layout for tall openings",
-        "Slim framing with concealed fixings",
-        "Solid and glazed infill options"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Atriums and internal separation"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-vision-panels",
-      "name": "Fire-rated vision panels",
-      "group": "glass",
-      "rating": "",
-      "note": "Fire doors and technical rooms",
-      "hero": "assets/img/art-vision.webp",
-      "gallery": [],
-      "lead": "Fire doors and technical rooms.",
-      "body": "Glazed openings built into a fire door leaf so people can see through before opening it, which helps to avoid collisions and check a room from outside.",
-      "models": [
-        "Rectangular and round formats",
-        "Fire-rated glass with matching beads and seals",
-        "Factory fitted as part of the door set"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Fire doors and technical rooms"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-glass-for-staircases",
-      "name": "Fire-rated glass for staircases",
-      "group": "glass",
-      "rating": "",
-      "note": "Protected stair enclosures, where approved",
-      "hero": "assets/img/art-stair.webp",
-      "gallery": [],
-      "lead": "Protected stair enclosures, where approved.",
-      "body": "Glazed enclosures around escape stairs that let in light and make the stair easy to find. Use is subject to approval by the local fire authority.",
-      "models": [
-        "Clear views into the escape route",
-        "Combines with doors and handrails",
-        "Project-specific layout"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Protected stair enclosures, where approved"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
       "id": "smoke-doors",
       "name": "Smoke Doors",
       "group": "smoke",
@@ -889,1264 +651,6 @@
         [
           "Extras",
           "Cable fuse, reed contact for leaf-closed detection"
-        ]
-      ]
-    },
-    {
-      "id": "fire-dampers",
-      "name": "Fire dampers",
-      "group": "smoke",
-      "rating": "",
-      "note": "HVAC duct penetrations through fire-rated walls",
-      "hero": "assets/img/art-firedamper.webp",
-      "gallery": [],
-      "lead": "HVAC duct penetrations through fire-rated walls.",
-      "body": "Fitted where a duct passes through a fire-rated wall or floor. The blades close when heat releases the thermal link, which stops fire travelling through the duct.",
-      "models": [
-        "Closes on a thermal release",
-        "Rectangular and circular duct connections",
-        "Access required for inspection and reset"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "HVAC duct penetrations through fire-rated walls"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "smoke-dampers",
-      "name": "Smoke dampers",
-      "group": "smoke",
-      "rating": "",
-      "note": "Smoke control and extraction systems",
-      "hero": "assets/img/art-smokedamper.webp",
-      "gallery": [],
-      "lead": "Smoke control and extraction systems.",
-      "body": "Low-leakage dampers that close on a signal from the smoke detection system to stop smoke spreading through the ventilation ducts.",
-      "models": [
-        "Motorised actuator",
-        "Blade and side seals to limit leakage",
-        "Position signal to the control panel"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Smoke control and extraction systems"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "combination-fire-and-smoke-dampers",
-      "name": "Combination fire and smoke dampers",
-      "group": "smoke",
-      "rating": "",
-      "note": "HVAC and compartmentation",
-      "hero": "assets/img/art-combi.webp",
-      "gallery": [],
-      "lead": "HVAC and compartmentation.",
-      "body": "One unit that does both jobs: it closes on a smoke signal or when the duct temperature reaches its release point.",
-      "models": [
-        "Smoke signal and thermal release in one unit",
-        "Saves space at the wall penetration",
-        "Remote test and reset with an actuator"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "HVAC and compartmentation"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "smoke-extraction-louvers",
-      "name": "Smoke extraction louvers",
-      "group": "smoke",
-      "rating": "",
-      "note": "Smoke exhaust openings",
-      "hero": "assets/img/art-louver.webp",
-      "gallery": [],
-      "lead": "Smoke exhaust openings.",
-      "body": "Blade louvers for façades and shafts that open to release smoke and heat, while keeping out rain in normal use.",
-      "models": [
-        "Opens on the smoke control signal",
-        "Weather-resistant blade profile",
-        "Wall and shaft mounting"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Smoke exhaust openings"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "motorised-smoke-control-dampers",
-      "name": "Motorised smoke control dampers",
-      "group": "smoke",
-      "rating": "",
-      "note": "Automated smoke management",
-      "hero": "assets/img/art-motor.webp",
-      "gallery": [],
-      "lead": "Automated smoke management.",
-      "body": "Dampers that open or close under motor control, so that smoke is drawn out of the affected zone and kept away from escape routes.",
-      "models": [
-        "Open and closed positions driven by a motor",
-        "Status feedback to the building system",
-        "Multi-section arrangement for large openings"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Automated smoke management"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-ductwork",
-      "name": "Fire-rated ductwork",
-      "group": "smoke",
-      "rating": "",
-      "note": "Smoke and fire protection in ventilation routes",
-      "hero": "assets/img/art-ductwork.webp",
-      "gallery": [],
-      "lead": "Smoke and fire protection in ventilation routes.",
-      "body": "Protected duct sections that carry air or smoke through other fire compartments without passing the fire on.",
-      "models": [
-        "Flanged sections with sealed joints",
-        "Dedicated hangers and supports",
-        "For ventilation and smoke extraction routes"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Smoke and fire protection in ventilation routes"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-access-doors-for-ducts",
-      "name": "Fire-rated access doors for ducts",
-      "group": "smoke",
-      "rating": "",
-      "note": "Inspection and maintenance access",
-      "hero": "assets/img/art-ductdoor.webp",
-      "gallery": [],
-      "lead": "Inspection and maintenance access.",
-      "body": "Sealed doors in the side of a duct that allow dampers and duct interiors to be inspected, cleaned and reset.",
-      "models": [
-        "Cam locks for quick opening",
-        "Compressed perimeter gasket",
-        "For flat and curved duct surfaces"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Inspection and maintenance access"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "firestop-sealants",
-      "name": "Firestop sealants",
-      "group": "passive",
-      "rating": "",
-      "note": "Sealing gaps in fire-rated walls",
-      "hero": "assets/img/art-sealant.webp",
-      "gallery": [],
-      "lead": "Sealing gaps in fire-rated walls.",
-      "body": "Gun-applied sealants for joints and small gaps around services. They form a flexible seal that limits the passage of fire and smoke.",
-      "models": [
-        "Applied with a standard cartridge gun",
-        "Accommodates limited joint movement",
-        "Can be painted once cured"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Sealing gaps in fire-rated walls"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "firestop-mortar",
-      "name": "Firestop mortar",
-      "group": "passive",
-      "rating": "",
-      "note": "Sealing large service penetrations",
-      "hero": "assets/img/art-mortar.webp",
-      "gallery": [],
-      "lead": "Sealing large service penetrations.",
-      "body": "A dry powder mixed with water on site and used to fill large openings around pipes, cables and trays in walls and floors.",
-      "models": [
-        "Mixes to a pourable or trowel consistency",
-        "Sets hard for a permanent seal",
-        "Suited to mixed services in one opening"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Sealing large service penetrations"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "firestop-pillows",
-      "name": "Firestop pillows",
-      "group": "passive",
-      "rating": "",
-      "note": "Cable and service openings",
-      "hero": "assets/img/art-pillow.webp",
-      "gallery": [],
-      "lead": "Cable and service openings.",
-      "body": "Tightly packed bags that fill openings around cables. They can be removed and refitted, which makes them useful where services change often.",
-      "models": [
-        "No tools or curing time",
-        "Can be removed and reused for cable changes",
-        "Suitable for temporary and permanent sealing"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Cable and service openings"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "firestop-collars",
-      "name": "Firestop collars",
-      "group": "passive",
-      "rating": "",
-      "note": "Plastic pipe penetrations",
-      "hero": "assets/img/art-collar.webp",
-      "gallery": [],
-      "lead": "Plastic pipe penetrations.",
-      "body": "A metal ring lined with intumescent material and fixed around a plastic pipe. In a fire the lining swells and closes the hole left by the softening pipe.",
-      "models": [
-        "Fixed to the wall or the floor soffit",
-        "Sized to the pipe diameter",
-        "Quick mechanical fixing"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Plastic pipe penetrations"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "firestop-wraps",
-      "name": "Firestop wraps",
-      "group": "passive",
-      "rating": "",
-      "note": "Pipe and cable protection",
-      "hero": "assets/img/art-wrap.webp",
-      "gallery": [],
-      "lead": "Pipe and cable protection.",
-      "body": "Flexible intumescent strip wound around a pipe inside the wall or floor opening. It expands when heated and closes the gap.",
-      "models": [
-        "Cut to length from a roll",
-        "Hidden within the wall or floor",
-        "Useful where there is no room for a collar"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Pipe and cable protection"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "modular-cable-transit-systems",
-      "name": "Modular cable transit systems",
-      "group": "passive",
-      "rating": "",
-      "note": "Electrical and communication cable entries",
-      "hero": "assets/img/art-transit.webp",
-      "gallery": [],
-      "lead": "Electrical and communication cable entries.",
-      "body": "A steel frame packed with modules that fit tightly around each cable. Spare modules leave room for cables to be added later.",
-      "models": [
-        "Modules adapt to different cable diameters",
-        "Spare capacity for future cables",
-        "Frame cast in, bolted or welded"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Electrical and communication cable entries"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-expansion-joint-systems",
-      "name": "Fire-rated expansion joint systems and covers",
-      "group": "passive",
-      "rating": "",
-      "note": "Building movement joints",
-      "hero": "assets/img/art-joint.webp",
-      "gallery": [],
-      "lead": "Building movement joints.",
-      "body": "Flexible seals for the gaps between building sections. They move with the structure while keeping the fire separation in place, and can be finished with a floor or wall cover plate.",
-      "models": [
-        "For floor, wall and floor-to-wall joints",
-        "Follows opening and closing of the joint",
-        "Matching expansion joint covers"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Building movement joints"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "intumescent-coatings",
-      "name": "Intumescent coatings",
-      "group": "passive",
-      "rating": "",
-      "note": "Structural steel protection",
-      "hero": "assets/img/art-coat.webp",
-      "gallery": [],
-      "lead": "Structural steel protection.",
-      "body": "A paint-like coating for structural steel. In a fire it swells into an insulating layer that slows the heating of the steel.",
-      "models": [
-        "Keeps the shape of the steel visible",
-        "Applied on site or in the workshop",
-        "Compatible topcoats for colour"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Structural steel protection"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-pipe-penetration-seals",
-      "name": "Fire-rated pipe penetration seals",
-      "group": "passive",
-      "rating": "",
-      "note": "Plumbing and mechanical services",
-      "hero": "assets/img/art-pipeseal.webp",
-      "gallery": [],
-      "lead": "Plumbing and mechanical services.",
-      "body": "Seals for metal and plastic pipes passing through fire-rated floors and walls, selected to suit the pipe material and insulation.",
-      "models": [
-        "For single pipes and groups of pipes",
-        "Selected by pipe material and size",
-        "Limits smoke and sound through the opening"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Plumbing and mechanical services"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-cable-penetration-systems",
-      "name": "Fire-rated cable penetration systems",
-      "group": "passive",
-      "rating": "",
-      "note": "Electrical and data infrastructure",
-      "hero": "assets/img/art-cablepen.webp",
-      "gallery": [],
-      "lead": "Electrical and data infrastructure.",
-      "body": "Complete solutions for closing openings around cable trays and bundles, using coated boards, sealant and cable protection together.",
-      "models": [
-        "For trays, ladders and bundles",
-        "Further cables can be added later",
-        "For walls and floors"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Electrical and data infrastructure"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-gypsum-partition-systems",
-      "name": "Fire-rated gypsum partition systems",
-      "group": "ceilings",
-      "rating": "",
-      "note": "Offices and service rooms",
-      "hero": "assets/img/art-gypsum.webp",
-      "gallery": [],
-      "lead": "Offices and service rooms.",
-      "body": "Lightweight walls of fire-rated gypsum board on a metal stud frame, with an insulated cavity for fire and sound separation.",
-      "models": [
-        "Dry construction with quick installation",
-        "Insulation within the stud cavity",
-        "Space for services inside the wall"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Offices and service rooms"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-calcium-silicate-boards",
-      "name": "Fire-rated calcium silicate boards",
-      "group": "ceilings",
-      "rating": "",
-      "note": "Plant rooms and service enclosures",
-      "hero": "assets/img/art-board.webp",
-      "gallery": [],
-      "lead": "Plant rooms and service enclosures.",
-      "body": "Rigid, non-combustible boards for enclosing ducts, steelwork and services, and for lining walls that need extra protection.",
-      "models": [
-        "Dimensionally stable board",
-        "Cut and fixed with standard tools",
-        "Suited to humid technical areas"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Plant rooms and service enclosures"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-shaft-wall-systems",
-      "name": "Fire-rated shaft wall systems",
-      "group": "ceilings",
-      "rating": "",
-      "note": "Lift and service shafts",
-      "hero": "assets/img/art-shaft.webp",
-      "gallery": [],
-      "lead": "Lift and service shafts.",
-      "body": "Walls that can be built from one side only, for lift shafts, stairs and risers where there is no access from inside the shaft.",
-      "models": [
-        "Installed from the floor side",
-        "Slim build-up saves floor area",
-        "Resists lift shaft air pressure"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Lift and service shafts"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-ceiling-systems",
-      "name": "Fire-rated ceiling systems",
-      "group": "ceilings",
-      "rating": "",
-      "note": "Technical and protected areas",
-      "hero": "assets/img/art-ceiling.webp",
-      "gallery": [],
-      "lead": "Technical and protected areas.",
-      "body": "Suspended ceilings designed as a complete system, with grid, tiles and hangers that together slow the spread of fire to the space above.",
-      "models": [
-        "Demountable or continuous finish",
-        "Coordinated with lights and access hatches",
-        "Independent or combined with the floor above"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Technical and protected areas"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "automatic-fire-curtains",
-      "name": "Automatic fire curtains",
-      "group": "ceilings",
-      "rating": "",
-      "note": "Large openings and atriums",
-      "hero": "assets/img/art-curtain.webp",
-      "gallery": [],
-      "lead": "Large openings and atriums.",
-      "body": "A fire-resistant fabric curtain stored in a slim headbox. It lowers on the alarm signal to close large openings with no visible doors.",
-      "models": [
-        "Hidden until needed",
-        "Controlled descent on alarm or power loss",
-        "Side guides hold the fabric in place"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Large openings and atriums"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "smoke-curtains",
-      "name": "Smoke curtains",
-      "group": "ceilings",
-      "rating": "",
-      "note": "Escalator openings, atriums and concourses",
-      "hero": "assets/img/art-smokecurtain.webp",
-      "gallery": [],
-      "lead": "Escalator openings, atriums and concourses.",
-      "body": "Curtains that lower from the ceiling to hold smoke in one zone, giving people clearer escape routes and helping smoke extraction to work.",
-      "models": [
-        "Drops to a set height",
-        "Fixed and automatic versions",
-        "Can be joined for long runs"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Escalator openings, atriums and concourses"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-compartmentation-barriers",
-      "name": "Fire-rated compartmentation barriers",
-      "group": "ceilings",
-      "rating": "",
-      "note": "Separation between building zones",
-      "hero": "assets/img/art-barrier.webp",
-      "gallery": [],
-      "lead": "Separation between building zones.",
-      "body": "Barriers installed above ceilings and in roof spaces, in line with the walls below, so that fire cannot pass over the top of a wall.",
-      "models": [
-        "Closes hidden voids above ceilings",
-        "Flexible material fits around services",
-        "Lightweight installation"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Separation between building zones"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-resistant-electrical-cables",
-      "name": "Fire-resistant electrical cables",
-      "group": "cable",
-      "rating": "",
-      "note": "Emergency power and essential circuits",
-      "hero": "assets/img/art-cable.webp",
-      "gallery": [],
-      "lead": "Emergency power and essential circuits.",
-      "body": "Cables designed to keep essential circuits working during a fire, such as emergency lighting, alarms and smoke extraction fans.",
-      "models": [
-        "Fire-resistant insulation layer",
-        "Low-smoke sheath options",
-        "For power, control and alarm circuits"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Emergency power and essential circuits"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-cable-trays-and-enclosures",
-      "name": "Fire-rated cable trays and enclosures",
-      "group": "cable",
-      "rating": "",
-      "note": "Cable routing",
-      "hero": "assets/img/art-tray.webp",
-      "gallery": [],
-      "lead": "Cable routing.",
-      "body": "Supports and enclosures that keep cable routes in place in a fire and protect the cables inside them.",
-      "models": [
-        "Trays, ladders and closed enclosures",
-        "Coordinated brackets and supports",
-        "Room for later additions"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Cable routing"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-resistant-cable-coatings",
-      "name": "Fire-resistant cable coatings",
-      "group": "cable",
-      "rating": "",
-      "note": "Cable protection",
-      "hero": "assets/img/art-cablecoat.webp",
-      "gallery": [],
-      "lead": "Cable protection.",
-      "body": "A brushed or sprayed coating for cable runs that slows the spread of flame along the cables.",
-      "models": [
-        "Brush, roller or spray application",
-        "Stays flexible after drying",
-        "For new and existing cables"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Cable protection"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-cable-transit-blocks",
-      "name": "Fire-rated cable transit blocks",
-      "group": "cable",
-      "rating": "",
-      "note": "Cable entry through walls",
-      "hero": "assets/img/art-block.webp",
-      "gallery": [],
-      "lead": "Cable entry through walls.",
-      "body": "Split blocks that close around a cable where it passes through a wall. Removable layers adjust the opening to the cable size.",
-      "models": [
-        "Two halves fit around installed cables",
-        "Adjusts to the cable diameter",
-        "Used within a transit frame"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Cable entry through walls"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-electrical-enclosures",
-      "name": "Fire-rated electrical enclosures",
-      "group": "cable",
-      "rating": "",
-      "note": "Critical electrical equipment",
-      "hero": "assets/img/art-enclosure.webp",
-      "gallery": [],
-      "lead": "Critical electrical equipment.",
-      "body": "Insulated cabinets that protect distribution boards and control equipment from fire, or contain a fire that starts inside.",
-      "models": [
-        "Lockable door with perimeter seal",
-        "Sealed cable entries",
-        "Wall-mounted and floor-standing"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Critical electrical equipment"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-resistant-cable-wraps",
-      "name": "Fire-resistant cable wraps",
-      "group": "cable",
-      "rating": "",
-      "note": "Cable bundle protection",
-      "hero": "assets/img/art-cablewrap.webp",
-      "gallery": [],
-      "lead": "Cable bundle protection.",
-      "body": "Flexible wraps fitted around cable bundles and trays to protect them from fire, held in place with metal bands.",
-      "models": [
-        "Fits around existing cables",
-        "Removable for inspection",
-        "For bundles and trays"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Cable bundle protection"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "fire-rated-junction-box-enclosures",
-      "name": "Fire-rated junction box enclosures",
-      "group": "cable",
-      "rating": "",
-      "note": "Electrical distribution",
-      "hero": "assets/img/art-jbox.webp",
-      "gallery": [],
-      "lead": "Electrical distribution.",
-      "body": "Enclosures that protect cable joints and terminals on essential circuits, where a failure would interrupt the whole line.",
-      "models": [
-        "Heat-resistant terminals",
-        "Sealed cable glands",
-        "Compact wall or ceiling mounting"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Electrical distribution"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "cavity-barriers-for-rainscreen",
-      "name": "Cavity barriers for rainscreen",
-      "group": "facade",
-      "rating": "",
-      "note": "Ventilated rainscreen cladding",
-      "hero": "assets/img/art-rain.webp",
-      "gallery": [],
-      "lead": "Ventilated rainscreen cladding.",
-      "body": "Open-state barriers that leave the cavity free to drain and breathe in normal use. In a fire the leading edge expands and closes the gap.",
-      "models": [
-        "Keeps the ventilated cavity open",
-        "Expands to close when heated",
-        "Horizontal and vertical positions"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Ventilated rainscreen cladding"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "cavity-barriers-for-masonry",
-      "name": "Cavity barriers for masonry",
-      "group": "facade",
-      "rating": "",
-      "note": "Brick and block cavity walls",
-      "hero": "assets/img/art-masonry.webp",
-      "gallery": [],
-      "lead": "Brick and block cavity walls.",
-      "body": "Barriers that fill the cavity between the inner and outer wall at floor levels, compartment walls and around openings.",
-      "models": [
-        "Compressed to fit the cavity",
-        "For floor lines and openings",
-        "Works with cavity trays"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Brick and block cavity walls"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "perimeter-firestops-for-curtain-walling",
-      "name": "Perimeter firestops for curtain walling",
-      "group": "facade",
-      "rating": "",
-      "note": "Slab edge at curtain walls",
-      "hero": "assets/img/art-cwall.webp",
-      "gallery": [],
-      "lead": "Slab edge at curtain walls.",
-      "body": "Firestops for the gap between the floor slab and a curtain wall, designed to stay tight as the façade moves.",
-      "models": [
-        "Fits under compression at the slab edge",
-        "Follows façade movement",
-        "Fixed with support brackets"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Slab edge at curtain walls"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "firestops-for-precast-concrete",
-      "name": "Firestops for precast concrete",
-      "group": "facade",
-      "rating": "",
-      "note": "Precast concrete cladding panels",
-      "hero": "assets/img/art-precast.webp",
-      "gallery": [],
-      "lead": "Precast concrete cladding panels.",
-      "body": "Compressible seals for the space between the structure and precast panels, at floor lines and vertical panel joints.",
-      "models": [
-        "Takes up installation tolerances",
-        "For slab edges and panel joints",
-        "Installed as the panels are set"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Precast concrete cladding panels"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "firestops-for-composite-panels",
-      "name": "Firestops for composite panels",
-      "group": "facade",
-      "rating": "",
-      "note": "Insulated composite panel façades",
-      "hero": "assets/img/art-composite.webp",
-      "gallery": [],
-      "lead": "Insulated composite panel façades.",
-      "body": "Seals the cavity and slab edge behind insulated metal panels to stop fire moving from floor to floor.",
-      "models": [
-        "Shaped to follow profiled panels",
-        "For slab edge and vertical lines",
-        "Dry installation"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Insulated composite panel façades"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
-        ]
-      ]
-    },
-    {
-      "id": "cavity-barriers-for-brick-slip",
-      "name": "Cavity barriers for brick slip",
-      "group": "facade",
-      "rating": "",
-      "note": "Brick slip façade systems",
-      "hero": "assets/img/art-slip.webp",
-      "gallery": [],
-      "lead": "Brick slip façade systems.",
-      "body": "Open-state barriers for lightweight brick-faced systems, which preserve drainage behind the façade and close the cavity in a fire.",
-      "models": [
-        "Allows drainage and ventilation",
-        "Expands to close when heated",
-        "For narrow and standard cavities"
-      ],
-      "specs": [
-        [
-          "Typical application",
-          "Brick slip façade systems"
-        ],
-        [
-          "Fire rating",
-          "On request"
-        ],
-        [
-          "Test standard",
-          "On request"
-        ],
-        [
-          "Sizes",
-          "To project requirements"
         ]
       ]
     },
@@ -2457,6 +961,552 @@
       "d": "Add products to your enquiry list and send it in one go.",
       "a": "Open enquiry",
       "href": "#enquiry"
+    }
+  ],
+  "catalogues": [
+    {
+      "id": "catalogue-steel-fire-doors",
+      "name": "Steel Fire Doors",
+      "group": "fire",
+      "note": "EI30 – EI120",
+      "file": "assets/catalogues/pyrox-steel-fire-doors.pdf",
+      "cover": "assets/catalogues/pyrox-steel-fire-doors.webp",
+      "pages": 21,
+      "mb": 3.6,
+      "product": "steel-fire-doors"
+    },
+    {
+      "id": "catalogue-veneered-steel-doors",
+      "name": "Veneered Steel Doors",
+      "group": "fire",
+      "note": "EI30 – EI90",
+      "file": "assets/catalogues/pyrox-veneered-steel-doors.pdf",
+      "cover": "assets/catalogues/pyrox-veneered-steel-doors.webp",
+      "pages": 6,
+      "mb": 1.5,
+      "product": "veneered-steel-doors"
+    },
+    {
+      "id": "catalogue-fire-security-doors",
+      "name": "Fire / Security Doors",
+      "group": "fire",
+      "note": "EI30",
+      "file": "assets/catalogues/pyrox-fire-security-doors.pdf",
+      "cover": "assets/catalogues/pyrox-fire-security-doors.webp",
+      "pages": 5,
+      "mb": 1.2,
+      "product": "fire-security-doors"
+    },
+    {
+      "id": "catalogue-aluminium-fire-doors",
+      "name": "Aluminium Fire Doors & Fixed Walls",
+      "group": "fire",
+      "note": "EI30 – EI90",
+      "file": "assets/catalogues/pyrox-aluminium-fire-doors.pdf",
+      "cover": "assets/catalogues/pyrox-aluminium-fire-doors.webp",
+      "pages": 9,
+      "mb": 1.1,
+      "product": "aluminium-fire-doors"
+    },
+    {
+      "id": "catalogue-sliding-fire-doors",
+      "name": "Sliding Fire Doors",
+      "group": "fire",
+      "note": "EI90 – EI120",
+      "file": "assets/catalogues/pyrox-sliding-fire-doors.pdf",
+      "cover": "assets/catalogues/pyrox-sliding-fire-doors.webp",
+      "pages": 7,
+      "mb": 1.1,
+      "product": "sliding-fire-doors"
+    },
+    {
+      "id": "fire-rated-access-panels",
+      "name": "Fire-rated access panels",
+      "group": "fire",
+      "note": "Ceiling and wall service access",
+      "file": "assets/catalogues/pyrox-fire-rated-access-panels.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-access-panels.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-glazed-doors",
+      "name": "Fire-rated glazed doors",
+      "group": "fire",
+      "note": "Offices, corridors, passenger circulation areas",
+      "file": "assets/catalogues/pyrox-fire-rated-glazed-doors.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-glazed-doors.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-roller-shutters",
+      "name": "Fire-rated roller shutters",
+      "group": "fire",
+      "note": "Retail, storage and service-area separation",
+      "file": "assets/catalogues/pyrox-fire-rated-roller-shutters.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-roller-shutters.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "catalogue-fire-cabinet",
+      "name": "Fire Cabinet",
+      "group": "special",
+      "note": "EI60 – EI90",
+      "file": "assets/catalogues/pyrox-fire-cabinet.pdf",
+      "cover": "assets/catalogues/pyrox-fire-cabinet.webp",
+      "pages": 4,
+      "mb": 1.2,
+      "product": "fire-cabinet"
+    },
+    {
+      "id": "catalogue-bulletproof-doors",
+      "name": "Bulletproof Doors",
+      "group": "special",
+      "note": "Class 3",
+      "file": "assets/catalogues/pyrox-bulletproof-doors.pdf",
+      "cover": "assets/catalogues/pyrox-bulletproof-doors.webp",
+      "pages": 4,
+      "mb": 0.5,
+      "product": "bulletproof-doors"
+    },
+    {
+      "id": "catalogue-x-ray-doors",
+      "name": "X-Ray Doors",
+      "group": "special",
+      "note": "Lead to 60 mm",
+      "file": "assets/catalogues/pyrox-x-ray-doors.pdf",
+      "cover": "assets/catalogues/pyrox-x-ray-doors.webp",
+      "pages": 4,
+      "mb": 0.8,
+      "product": "x-ray-doors"
+    },
+    {
+      "id": "catalogue-soundproof-doors",
+      "name": "Soundproof Doors",
+      "group": "special",
+      "note": "62 mm leaf",
+      "file": "assets/catalogues/pyrox-soundproof-doors.pdf",
+      "cover": "assets/catalogues/pyrox-soundproof-doors.webp",
+      "pages": 4,
+      "mb": 0.9,
+      "product": "soundproof-doors"
+    },
+    {
+      "id": "catalogue-tunnel-doors",
+      "name": "Tunnel Doors",
+      "group": "special",
+      "note": "EI30 – EI90",
+      "file": "assets/catalogues/pyrox-tunnel-doors.pdf",
+      "cover": "assets/catalogues/pyrox-tunnel-doors.webp",
+      "pages": 8,
+      "mb": 1.0,
+      "product": "tunnel-doors"
+    },
+    {
+      "id": "fire-rated-glass-partitions",
+      "name": "Fire-rated glass partitions",
+      "group": "glass",
+      "note": "Offices, control rooms and corridors",
+      "file": "assets/catalogues/pyrox-fire-rated-glass-partitions.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-glass-partitions.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-glass-walls",
+      "name": "Fire-rated glass walls",
+      "group": "glass",
+      "note": "Atriums and internal separation",
+      "file": "assets/catalogues/pyrox-fire-rated-glass-walls.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-glass-walls.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-vision-panels",
+      "name": "Fire-rated vision panels",
+      "group": "glass",
+      "note": "Fire doors and technical rooms",
+      "file": "assets/catalogues/pyrox-fire-rated-vision-panels.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-vision-panels.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "catalogue-smoke-doors",
+      "name": "Smoke Doors",
+      "group": "smoke",
+      "note": "Smoke tight",
+      "file": "assets/catalogues/pyrox-smoke-doors.pdf",
+      "cover": "assets/catalogues/pyrox-smoke-doors.webp",
+      "pages": 5,
+      "mb": 1.0,
+      "product": "smoke-doors"
+    },
+    {
+      "id": "catalogue-fire-ventilation-grilles",
+      "name": "Fire Ventilation Grilles",
+      "group": "smoke",
+      "note": "EI90",
+      "file": "assets/catalogues/pyrox-fire-ventilation-grilles.pdf",
+      "cover": "assets/catalogues/pyrox-fire-ventilation-grilles.webp",
+      "pages": 4,
+      "mb": 1.1,
+      "product": "fire-ventilation-grilles"
+    },
+    {
+      "id": "catalogue-smoke-downstand",
+      "name": "Smoke Downstand",
+      "group": "smoke",
+      "note": "DH30 · D120",
+      "file": "assets/catalogues/pyrox-smoke-downstand.pdf",
+      "cover": "assets/catalogues/pyrox-smoke-downstand.webp",
+      "pages": 6,
+      "mb": 2.1,
+      "product": "smoke-downstand"
+    },
+    {
+      "id": "catalogue-passage-control",
+      "name": "Passage Control",
+      "group": "smoke",
+      "note": "12 / 24 VDC",
+      "file": "assets/catalogues/pyrox-passage-control.pdf",
+      "cover": "assets/catalogues/pyrox-passage-control.webp",
+      "pages": 4,
+      "mb": 0.7,
+      "product": "passage-control"
+    },
+    {
+      "id": "fire-rated-access-doors-for-ducts",
+      "name": "Fire-rated access doors for ducts",
+      "group": "smoke",
+      "note": "Inspection and maintenance access",
+      "file": "assets/catalogues/pyrox-fire-rated-access-doors-for-ducts.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-access-doors-for-ducts.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-ductwork",
+      "name": "Fire-rated ductwork",
+      "group": "smoke",
+      "note": "Smoke and fire protection in ventilation routes",
+      "file": "assets/catalogues/pyrox-fire-rated-ductwork.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-ductwork.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "combination-fire-and-smoke-dampers",
+      "name": "Combination fire and smoke dampers",
+      "group": "smoke",
+      "note": "HVAC and compartmentation",
+      "file": "assets/catalogues/pyrox-combination-fire-and-smoke-dampers.pdf",
+      "cover": "assets/catalogues/pyrox-combination-fire-and-smoke-dampers.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-dampers",
+      "name": "Fire dampers",
+      "group": "smoke",
+      "note": "HVAC duct penetrations through fire-rated walls",
+      "file": "assets/catalogues/pyrox-fire-dampers.pdf",
+      "cover": "assets/catalogues/pyrox-fire-dampers.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "motorised-smoke-control-dampers",
+      "name": "Motorised smoke control dampers",
+      "group": "smoke",
+      "note": "Automated smoke management",
+      "file": "assets/catalogues/pyrox-motorised-smoke-control-dampers.pdf",
+      "cover": "assets/catalogues/pyrox-motorised-smoke-control-dampers.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "smoke-dampers",
+      "name": "Smoke dampers",
+      "group": "smoke",
+      "note": "Smoke control and extraction systems",
+      "file": "assets/catalogues/pyrox-smoke-dampers.pdf",
+      "cover": "assets/catalogues/pyrox-smoke-dampers.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "smoke-extraction-louvers",
+      "name": "Smoke extraction louvers",
+      "group": "smoke",
+      "note": "Smoke exhaust openings",
+      "file": "assets/catalogues/pyrox-smoke-extraction-louvers.pdf",
+      "cover": "assets/catalogues/pyrox-smoke-extraction-louvers.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-ventilation-grilles",
+      "name": "Fire-rated ventilation grilles",
+      "group": "smoke",
+      "note": "Ventilated fire walls and doors",
+      "file": "assets/catalogues/pyrox-fire-rated-ventilation-grilles.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-ventilation-grilles.webp",
+      "pages": 9,
+      "mb": 0.5,
+      "product": "fire-ventilation-grilles"
+    },
+    {
+      "id": "fire-rated-expansion-joint-systems",
+      "name": "Fire-rated expansion joint systems and covers",
+      "group": "passive",
+      "note": "Building movement joints",
+      "file": "assets/catalogues/pyrox-fire-rated-expansion-joint-systems-and-covers.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-expansion-joint-systems-and-covers.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-pipe-penetration-seals",
+      "name": "Fire-rated pipe penetration seals",
+      "group": "passive",
+      "note": "Plumbing and mechanical services",
+      "file": "assets/catalogues/pyrox-fire-rated-pipe-penetration-seals.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-pipe-penetration-seals.webp",
+      "pages": 9,
+      "mb": 0.6
+    },
+    {
+      "id": "intumescent-coatings",
+      "name": "Intumescent coatings",
+      "group": "passive",
+      "note": "Structural steel protection",
+      "file": "assets/catalogues/pyrox-intumescent-coatings.pdf",
+      "cover": "assets/catalogues/pyrox-intumescent-coatings.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "modular-cable-transit-systems",
+      "name": "Modular cable transit systems",
+      "group": "passive",
+      "note": "Electrical and communication cable entries",
+      "file": "assets/catalogues/pyrox-modular-cable-transit-systems.pdf",
+      "cover": "assets/catalogues/pyrox-modular-cable-transit-systems.webp",
+      "pages": 9,
+      "mb": 0.7
+    },
+    {
+      "id": "firestop-mortar",
+      "name": "Firestop mortar",
+      "group": "passive",
+      "note": "Sealing large service penetrations",
+      "file": "assets/catalogues/pyrox-firestop-mortar.pdf",
+      "cover": "assets/catalogues/pyrox-firestop-mortar.webp",
+      "pages": 9,
+      "mb": 0.6
+    },
+    {
+      "id": "firestop-pillows",
+      "name": "Firestop pillows",
+      "group": "passive",
+      "note": "Cable and service openings",
+      "file": "assets/catalogues/pyrox-firestop-pillows.pdf",
+      "cover": "assets/catalogues/pyrox-firestop-pillows.webp",
+      "pages": 9,
+      "mb": 0.6
+    },
+    {
+      "id": "firestop-sealants",
+      "name": "Firestop sealants",
+      "group": "passive",
+      "note": "Sealing gaps in fire-rated walls",
+      "file": "assets/catalogues/pyrox-firestop-sealants.pdf",
+      "cover": "assets/catalogues/pyrox-firestop-sealants.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "firestop-wraps-and-collars",
+      "name": "Firestop wraps and collars",
+      "group": "passive",
+      "note": "Plastic pipe penetrations",
+      "file": "assets/catalogues/pyrox-firestop-wraps-and-collars.pdf",
+      "cover": "assets/catalogues/pyrox-firestop-wraps-and-collars.webp",
+      "pages": 9,
+      "mb": 0.6,
+      "also": [
+        "firestop-collars",
+        "firestop-wraps"
+      ]
+    },
+    {
+      "id": "further-products",
+      "name": "Further fire protection products",
+      "group": "passive",
+      "note": "Staircase glass, cable penetrations, compartment barriers, electrical enclosures",
+      "file": "assets/catalogues/pyrox-further-products.pdf",
+      "cover": "assets/catalogues/pyrox-further-products.webp",
+      "pages": 3,
+      "mb": 0.3,
+      "also": [
+        "fire-rated-glass-for-staircases",
+        "fire-rated-cable-penetration-systems",
+        "fire-rated-compartmentation-barriers",
+        "fire-rated-electrical-enclosures"
+      ]
+    },
+    {
+      "id": "fire-rated-calcium-silicate-boards",
+      "name": "Fire-rated calcium silicate boards",
+      "group": "ceilings",
+      "note": "Plant rooms and service enclosures",
+      "file": "assets/catalogues/pyrox-fire-rated-calcium-silicate-boards.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-calcium-silicate-boards.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-ceiling-systems",
+      "name": "Fire-rated ceiling systems",
+      "group": "ceilings",
+      "note": "Technical and protected areas",
+      "file": "assets/catalogues/pyrox-fire-rated-ceiling-systems.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-ceiling-systems.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-gypsum-partition-systems",
+      "name": "Fire-rated gypsum partition systems",
+      "group": "ceilings",
+      "note": "Offices and service rooms",
+      "file": "assets/catalogues/pyrox-fire-rated-gypsum-partition-systems.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-gypsum-partition-systems.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-shaft-wall-systems",
+      "name": "Fire-rated shaft wall systems",
+      "group": "ceilings",
+      "note": "Lift and service shafts",
+      "file": "assets/catalogues/pyrox-fire-rated-shaft-wall-systems.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-shaft-wall-systems.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "smoke-curtains",
+      "name": "Smoke curtains",
+      "group": "ceilings",
+      "note": "Escalator openings, atriums and concourses",
+      "file": "assets/catalogues/pyrox-smoke-curtains.pdf",
+      "cover": "assets/catalogues/pyrox-smoke-curtains.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "automatic-fire-curtains",
+      "name": "Automatic fire curtains",
+      "group": "ceilings",
+      "note": "Large openings and atriums",
+      "file": "assets/catalogues/pyrox-automatic-fire-curtains.pdf",
+      "cover": "assets/catalogues/pyrox-automatic-fire-curtains.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-cable-transit-blocks",
+      "name": "Fire-rated cable transit blocks",
+      "group": "cable",
+      "note": "Cable entry through walls",
+      "file": "assets/catalogues/pyrox-fire-rated-cable-transit-blocks.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-cable-transit-blocks.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-cable-trays-and-enclosures",
+      "name": "Fire-rated cable trays and enclosures",
+      "group": "cable",
+      "note": "Cable routing",
+      "file": "assets/catalogues/pyrox-fire-rated-cable-trays-and-enclosures.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-cable-trays-and-enclosures.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-rated-junction-box-enclosures",
+      "name": "Fire-rated junction box enclosures",
+      "group": "cable",
+      "note": "Electrical distribution",
+      "file": "assets/catalogues/pyrox-fire-rated-junction-box-enclosures.pdf",
+      "cover": "assets/catalogues/pyrox-fire-rated-junction-box-enclosures.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-resistant-cable-coatings",
+      "name": "Fire-resistant cable coatings",
+      "group": "cable",
+      "note": "Cable protection",
+      "file": "assets/catalogues/pyrox-fire-resistant-cable-coatings.pdf",
+      "cover": "assets/catalogues/pyrox-fire-resistant-cable-coatings.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-resistant-cable-wraps",
+      "name": "Fire-resistant cable wraps",
+      "group": "cable",
+      "note": "Cable bundle protection",
+      "file": "assets/catalogues/pyrox-fire-resistant-cable-wraps.pdf",
+      "cover": "assets/catalogues/pyrox-fire-resistant-cable-wraps.webp",
+      "pages": 9,
+      "mb": 0.5
+    },
+    {
+      "id": "fire-resistant-electrical-cables",
+      "name": "Fire-resistant electrical cables",
+      "group": "cable",
+      "note": "Emergency power and essential circuits",
+      "file": "assets/catalogues/pyrox-fire-resistant-electrical-cables.pdf",
+      "cover": "assets/catalogues/pyrox-fire-resistant-electrical-cables.webp",
+      "pages": 9,
+      "mb": 0.6
+    },
+    {
+      "id": "facade-fire-barriers",
+      "name": "Façade fire barriers",
+      "group": "facade",
+      "note": "Cavity barriers and firestops for façades",
+      "file": "assets/catalogues/pyrox-facade-fire-barriers.pdf",
+      "cover": "assets/catalogues/pyrox-facade-fire-barriers.webp",
+      "pages": 6,
+      "mb": 0.5,
+      "also": [
+        "cavity-barriers-for-rainscreen",
+        "cavity-barriers-for-masonry",
+        "perimeter-firestops-for-curtain-walling",
+        "firestops-for-precast-concrete",
+        "firestops-for-composite-panels",
+        "cavity-barriers-for-brick-slip"
+      ]
+    },
+    {
+      "id": "catalogue-panic-exit-devices",
+      "name": "Panic Exit Devices",
+      "group": "hardware",
+      "note": "EN series",
+      "file": "assets/catalogues/pyrox-panic-exit-devices.pdf",
+      "cover": "assets/catalogues/pyrox-panic-exit-devices.webp",
+      "pages": 15,
+      "mb": 1.6,
+      "product": "panic-exit-devices"
     }
   ]
 }

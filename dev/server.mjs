@@ -21,7 +21,7 @@ const LOCAL = process.env.LOCAL_STORE_DIR || "";
 const PORT = Number(process.env.PORT || 5178);
 
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
-  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml" };
+  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".pdf": "application/pdf" };
 
 const api = {};
 for (const name of ["auth", "content", "admin"]) {

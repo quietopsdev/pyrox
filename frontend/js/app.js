@@ -46,22 +46,28 @@ function start(D, meta) {
   const cats = D.categories;
   const sec = D.sections || {};
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const byId = Object.fromEntries([...cats.map(c => [c.id, { ...c, kind: "cat" }]), ...D.hardware.map(h => [h.id, { ...h, kind: "hw", hero: h.img }])]);
+  // Catalogues (PDF). "product" links one to a product page; "also" lists older product links that now open it.
+  const docs = (D.catalogues || []).map(d => ({ ...d, kind: "doc", hero: d.cover }));
+  const byId = Object.fromEntries([...docs.flatMap(d => (d.also || []).map(a => [a, d])), ...docs.map(d => [d.id, d]),
+    ...cats.map(c => [c.id, { ...c, kind: "cat" }]), ...D.hardware.map(h => [h.id, { ...h, kind: "hw", hero: h.img }])]);
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
   const heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
-  const PAGES = ["", "home", "collections", "about", "contact", "enquiry"];
+  const PAGES = ["", "home", "collections", "catalogues", "about", "contact", "enquiry"];
   // A link to a product that was deleted goes to the collections page instead.
   const link = href => {
     const h = String(href || "").replace(/^#/, "");
-    return PAGES.includes(h) || byId[h]?.kind === "cat" || groupOf(h) ? `#${h}` : "#collections";
+    return PAGES.includes(h) || ["cat", "doc"].includes(byId[h]?.kind) || groupOf(h) || docGroupOf(h) ? `#${h}` : "#collections";
   };
   const firstOfGroup = g => cats.find(c => c.group === g);
   // Each group has its own page (#group-glass). Exit hardware opens the hardware page.
   const groupHref = g => (!firstOfGroup(g) ? "#collections" : g === "hardware" ? `#${firstOfGroup(g).id}` : `#group-${g}`);
   const groupOf = h => D.groups.find(g => `group-${g.id}` === h && firstOfGroup(g.id));
+  const docsIn = g => docs.filter(d => d.group === g);
+  const docGroups = () => D.groups.filter(g => docsIn(g.id).length);
+  const docGroupOf = h => docGroups().find(g => `catalogues-${g.id}` === h);
   // Built-in drawings are shown whole on a light background; photos fill their frame.
   const isArt = src => /assets\/img\/art-/.test(src || "");
 
@@ -77,7 +83,7 @@ function start(D, meta) {
   }
 
   /* ---------- enquiry list ---------- */
-  let list = store.get("pyrox-enquiry", []).filter(id => byId[id]);
+  let list = [...new Set(store.get("pyrox-enquiry", []).filter(id => byId[id]).map(id => byId[id].id))];
   const inList = id => list.includes(id);
   function toggle(id) {
     if (!byId[id]) return;
@@ -118,7 +124,22 @@ function start(D, meta) {
         <div class="info"><h3>${esc(it.short || it.name)}</h3><div class="meta">${esc(it.rating || it.note)}</div></div>
       </a>
     </article>`;
+  const docCard = d => `
+    <article class="card doc" data-doc="${esc(d.id)}">
+      ${byId[d.product]?.kind === "cat" ? "" : `<button class="fav ${inList(d.id) ? "on" : ""}" data-fav="${esc(d.id)}" aria-pressed="${inList(d.id)}" aria-label="Add ${esc(d.name)} to enquiry">${heart}</button>`}
+      <a href="${esc(d.file)}" target="_blank" rel="noopener" aria-label="Open the ${esc(d.name)} catalogue (PDF, new tab)">
+        <div class="ph"><img loading="lazy" src="${esc(d.cover)}" alt=""></div>
+        <div class="info"><h3>${esc(d.name)}</h3><div class="meta">PDF · ${esc(d.pages)} pages · ${esc(d.mb)} MB</div></div>
+      </a>
+      <div class="doc-act"><a href="${esc(d.file)}" target="_blank" rel="noopener">View</a><a href="${esc(d.file)}" download>Download</a>${byId[d.product]?.kind === "cat" ? `<a href="#${esc(d.product)}">Product</a>` : ""}</div>
+    </article>`;
+  const anyCard = it => (it.kind === "doc" ? docCard(it) : card(it));
+  const docTiles = items => `<div class="tiles docs">${items.map(docCard).join("")}</div>`;
   const groupChip = g => `<a class="chip" href="${groupHref(g.id)}"><img loading="lazy" src="${esc(firstOfGroup(g.id).hero)}" alt="">${esc(g.name)}</a>`;
+  const productChip = (c, copy) => `<a class="chip" href="#${esc(c.id)}"${copy ? ' tabindex="-1"' : ""}><img src="${esc(c.hero)}" alt="" draggable="false">${esc(c.short || c.name)}</a>`;
+  // Moving banner: the row is shown twice, so it can loop without a jump. The second copy is hidden from screen readers.
+  const marquee = items => `<div class="marq" style="--n:${items.length}"><div class="marq-t">${[0, 1].map(copy => `<div class="marq-set"${copy ? ' aria-hidden="true"' : ""}>${items.map(c => productChip(c, copy)).join("")}</div>`).join("")}</div></div>
+    <p class="marq-ctl"><button type="button" data-marq aria-pressed="false">Pause</button></p>`;
   const carousel = (id, items) => `
     <div class="car-wrap"><div class="car${items.some(i => i.kind === "hw") ? " hw" : ""}" id="${id}" tabindex="0" aria-label="Products">${items.map(card).join("")}</div>
     <div class="car-nav"><button data-car="${id}" data-dir="-1" aria-label="Previous">‹</button><button data-car="${id}" data-dir="1" aria-label="Next">›</button></div></div>`;
@@ -149,9 +170,9 @@ function start(D, meta) {
       ${slides.length > 1 ? `<div class="dots">${slides.map((_, i) => `<button data-slide="${i}" class="${i ? "" : "on"}" aria-label="Show slide ${i + 1}"></button>`).join("")}</div>` : ""}
     </section>` : ""}
 
-    ${cats.length ? `<section class="sec rv">
-      <div class="sec-h"><h2>Explore the collections</h2><p>${cats.length} ${cats.length === 1 ? "product" : "products"}, from fire doors to the last seal in the façade.</p></div>
-      ${chips()}
+    ${cats.length ? `<section class="sec rv marq-sec">
+      <div class="sec-h"><h2>Explore the collections</h2><p>${cats.length} ${cats.length === 1 ? "product" : "products"}, from steel fire doors to exit hardware.</p></div>
+      ${marquee(liveGroups().flatMap(g => cats.filter(c => c.group === g.id)))}
     </section>` : ""}
 
     ${tabs.length ? `<section class="sec rv" style="padding-top:0">
@@ -198,10 +219,33 @@ function start(D, meta) {
   function collections() {
     const groups = liveGroups();
     return `
-    ${pageHero(sec.collectionsHero?.img, `<div class="crumbs"><a href="#">Home</a> / All products</div><h1>All collections</h1><p>Doors, glazing, smoke control, passive fire protection and exit hardware.</p>`, ' style="height:min(50vh,460px)"')}
+    ${pageHero(sec.collectionsHero?.img, `<div class="crumbs"><a href="#">Home</a> / All products</div><h1>All collections</h1><p>Fire doors, specialist doors, smoke control and exit hardware.</p>`, ' style="height:min(50vh,460px)"')}
     ${groups.length ? groups.map(g => `<section class="sec rv"><div class="sec-h"><h2>${esc(g.name)}</h2></div>${tiles(g.id)}</section>`).join("")
       : `<section class="sec"><p class="empty-note">No products are listed at the moment.</p></section>`}`;
   }
+
+  function catalogues() {
+    const groups = docGroups();
+    return `
+    <section class="sec">
+      <div class="sec-h"><h1 class="h-page">Catalogues</h1><p>View or download the Pyrox catalogue for each product. Products shown only here can be added to your enquiry with the heart.</p></div>
+      ${groups.length ? `<div class="doc-find"><label>Find a catalogue<input id="docQ" type="search" autocomplete="off" placeholder="Damper, glass, cable…"></label></div>
+      <nav class="doc-jump" aria-label="Catalogue groups">${groups.map(g => `<a href="#catalogues-${esc(g.id)}">${esc(g.name)}</a>`).join("")}</nav>
+      ${groups.map(g => `<section class="doc-group" id="cg-${esc(g.id)}"><h2>${esc(g.name)}</h2>${docTiles(docsIn(g.id))}</section>`).join("")}
+      <p class="empty-note" id="docNone" hidden>No catalogues match your search.</p>` : `<p class="empty-note">No catalogues are listed at the moment.</p>`}
+    </section>`;
+  }
+  function filterDocs() {
+    const q = $("#docQ").value.trim().toLowerCase();
+    let n = 0;
+    $$(".doc-group").forEach(g => {
+      let shown = 0;
+      g.querySelectorAll("[data-doc]").forEach(c => { const d = byId[c.dataset.doc]; c.hidden = !docText(d).includes(q); if (!c.hidden) shown++; });
+      g.hidden = !shown; n += shown;
+    });
+    $("#docNone").hidden = n > 0;
+  }
+  const docText = d => [d.name, d.note, ...(d.also || []), D.groups.find(g => g.id === d.group)?.name].join(" ").replace(/-/g, " ").toLowerCase() + " " + d.name.toLowerCase();
 
   function groupPage(g) {
     const first = firstOfGroup(g.id), n = groupItems(g.id).length;
@@ -217,6 +261,7 @@ function start(D, meta) {
     const others = related.length ? related : cats.filter(x => x.id !== c.id).slice(0, 4).map(x => byId[x.id]);
     const group = D.groups.find(g => g.id === c.group) || { name: "Products" };
     const pics = [c.hero, ...(c.gallery || [])];
+    const own = docs.filter(d => d.product === c.id);
     return `
     ${pageHero(art ? "" : c.hero, `<div class="crumbs"><a href="#">Home</a> / <a href="${c.group === "hardware" ? "#collections" : groupHref(c.group)}">${esc(group.name)}</a> / ${esc(c.name)}</div>
       <h1>${esc(c.name)}</h1><p>${esc(c.lead)}</p>`)}
@@ -228,7 +273,7 @@ function start(D, meta) {
           <h2>${esc(c.short || c.name)}</h2>
           <p>${esc(c.body)}</p>
           <ul class="models">${(c.models || []).map(m => `<li>${esc(m)}</li>`).join("")}</ul>
-          <div class="btn-row"><button class="btn" data-add="${esc(c.id)}">Add to enquiry</button><a class="btn ghost" href="#contact">Request a quote</a></div>
+          <div class="btn-row"><button class="btn" data-add="${esc(c.id)}">Add to enquiry</button><a class="btn ghost" href="#contact">Request a quote</a>${own.length ? `<a class="btn ghost" href="${esc(own[0].file)}" target="_blank" rel="noopener">View catalogue</a>` : ""}</div>
         </div>
         <div class="rv">
           ${art ? `<img class="c-art" src="${esc(c.hero)}" alt="Drawing of ${esc(c.name)}">` : ""}
@@ -246,6 +291,8 @@ function start(D, meta) {
         </div>
       </div>
     </section>
+
+    ${own.length ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>${own.length > 1 ? "Catalogues" : "Catalogue"}</h2></div>${docTiles(own)}</section>` : ""}
 
     ${pics.length > 1 ? `<section class="sec rv" style="padding-top:0"><div class="sec-h"><h2>In place</h2></div>
       <div class="gallery${c.id === "panic-exit-devices" ? " hw" : ""}">${pics.map((g, i) => `<button data-lb="${i}" aria-label="Open image ${i + 1}"><img loading="lazy" src="${esc(g)}" alt="${esc(c.name)} installation ${i + 1}"></button>`).join("")}</div></section>` : ""}
@@ -311,12 +358,15 @@ function start(D, meta) {
   function render() {
     const wanted = route();
     const hw = byId[wanted]?.kind === "hw" && byId["panic-exit-devices"] ? wanted : "";
-    const r = hw ? "panic-exit-devices" : wanted;
+    const doc = byId[wanted]?.kind === "doc" ? byId[wanted].id : ""; // opens the catalogues page at that catalogue
+    const dg = docGroupOf(wanted);
+    const r = hw ? "panic-exit-devices" : doc || dg ? "catalogues" : wanted;
     clearInterval(timer);
     closeAll();
     closeMega();
     let html, title = "Pyrox | Technology for a safer way out";
     if (r === "collections") { html = collections(); title = "All collections | Pyrox"; }
+    else if (r === "catalogues") { html = catalogues(); title = "Catalogues | Pyrox"; }
     else if (r === "about") { html = about(); title = "About | Pyrox"; }
     else if (r === "contact") { html = contact(); title = "Enquiry | Pyrox"; }
     else if (groupOf(r)) { html = groupPage(groupOf(r)); title = `${groupOf(r).name} | Pyrox`; }
@@ -332,10 +382,12 @@ function start(D, meta) {
     if (r === "contact") { renderList(); renderForm(); }
     startHero();
     observe();
-    if (hw) showHardware(hw);
+    if (hw) showItem(`#app .tiles [data-hw="${hw}"]`);
+    if (doc) showItem(`#app [data-doc="${doc}"]`);
+    if (dg) $(`#cg-${dg.id}`).scrollIntoView({ block: "start", behavior: "instant" });
   }
-  function showHardware(id) {
-    const el = $(`#app .tiles [data-hw="${id}"]`);
+  function showItem(selector) {
+    const el = $(selector);
     if (!el) return;
     el.closest(".rv")?.classList.add("in");
     el.classList.add("hit");
@@ -358,8 +410,9 @@ function start(D, meta) {
   /* ---------- header nav, drawer & search ---------- */
   const navGroups = liveGroups().filter(g => g.id !== "hardware" || firstOfGroup("hardware"));
   const menus = navGroups.length ? [{ id: "all", name: "All products", href: "#collections" }, ...navGroups.map(g => ({ id: g.id, name: g.short || g.name, href: groupHref(g.id) }))] : [];
+  if (docs.length) menus.push({ id: "catalogues", name: "Catalogues", href: "#catalogues" });
   const chev = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
-  $("#catnav").innerHTML = (menus.length ? "" : `<a href="#collections">All products</a>`)
+  $("#catnav").innerHTML = (navGroups.length ? "" : `<a href="#collections">All products</a>`)
     + menus.map(m => `<span class="nav-i" data-menu="${esc(m.id)}"><a href="${m.href}">${esc(m.name)}</a><button aria-expanded="false" aria-controls="mega" aria-label="Show ${esc(m.name)} menu">${chev}</button></span>`).join("")
     + `<a href="#about">About Pyrox</a>`;
 
@@ -370,10 +423,11 @@ function start(D, meta) {
   const megaCol = (title, items) => `<div class="m-col"><h3>${esc(title)}</h3>${items.map(megaRow).join("")}</div>`;
   function megaBody(m) {
     if (m.id === "all") return `<div class="m-cards">${navGroups.map(g => { const n = groupItems(g.id).length; return `<a class="m-card" href="${groupHref(g.id)}"><span class="m-pic"><img loading="lazy" src="${esc(firstOfGroup(g.id).hero)}" alt=""></span><b>${esc(g.name)}</b><small>${n} product${n === 1 ? "" : "s"}</small></a>`; }).join("")}</div>`;
+    if (m.id === "catalogues") return `<div class="m-cards">${docGroups().map(g => { const n = docsIn(g.id).length; return `<a class="m-card" href="#catalogues-${esc(g.id)}"><span class="m-pic doc"><img loading="lazy" src="${esc(docsIn(g.id)[0].cover)}" alt=""></span><b>${esc(g.name)}</b><small>${n} catalogue${n === 1 ? "" : "s"}</small></a>`; }).join("")}</div>`;
     if (m.id === "hardware") return `<div class="m-cols m-flow">${hardwareTypes().map(([t, items]) => megaCol(t, items)).join("")}</div>`;
     return `<div class="m-cards">${groupItems(m.id).map(megaCard).join("")}</div>`;
   }
-  mega.innerHTML = menus.map(m => `<div class="m-panel" data-panel="${esc(m.id)}" hidden>${megaBody(m)}<a class="ulink m-all" href="${m.id === "hardware" ? m.href : "#collections"}">${m.id === "hardware" ? "View all exit hardware" : "View all products"}</a></div>`).join("");
+  mega.innerHTML = menus.map(m => `<div class="m-panel" data-panel="${esc(m.id)}" hidden>${megaBody(m)}<a class="ulink m-all" href="${["hardware", "catalogues"].includes(m.id) ? m.href : "#collections"}">${m.id === "hardware" ? "View all exit hardware" : m.id === "catalogues" ? "View all catalogues" : "View all products"}</a></div>`).join("");
   let openMenu = "", megaTimer;
   function setMega(id) {
     clearTimeout(megaTimer);
@@ -424,7 +478,7 @@ function start(D, meta) {
   let winW = innerWidth; // ignore height-only changes: phones resize when the address bar hides
   addEventListener("resize", () => { if (innerWidth !== winW) { winW = innerWidth; closeMega(); } });
   $("#drawerBody").innerHTML = D.groups.filter(g => cats.some(c => c.group === g.id)).map(g => `<details><summary>${esc(g.name)}</summary>${cats.filter(c => c.group === g.id).map(c => `<a href="#${esc(c.id)}"><img loading="lazy" src="${esc(c.hero)}" alt="">${esc(c.short || c.name)}</a>`).join("")}</details>`).join("")
-    + `<h4>Pyrox</h4><a href="#collections">All products</a><a href="#about">About Pyrox</a><a href="#contact">Request a quote</a>`;
+    + `<h4>Pyrox</h4><a href="#collections">All products</a>${docs.length ? `<a href="#catalogues">Catalogues</a>` : ""}<a href="#about">About Pyrox</a><a href="#contact">Request a quote</a>`;
   const scrim = $("#scrim");
   function closeAll() {
     ["#drawer", "#search"].forEach(s => { $(s).classList.remove("open"); $(s).setAttribute("aria-hidden", "true"); });
@@ -438,13 +492,14 @@ function start(D, meta) {
   scrim.onclick = closeAll;
   addEventListener("keydown", e => { if (e.key === "Escape") { closeAll(); closeLb(); } });
 
-  const all = [...cats.map(c => byId[c.id]), ...D.hardware.map(h => byId[h.id])];
+  const all = [...cats.map(c => byId[c.id]), ...D.hardware.map(h => byId[h.id]), ...docs];
   function search() {
     const q = $("#q").value.trim().toLowerCase();
-    const hits = !q ? all.slice(0, 8) : all.filter(it => [it.name, it.rating, it.note, it.lead, it.body, ...(it.models || []), ...(it.specs || []).flat()].join(" ").toLowerCase().includes(q));
-    $("#searchRes").innerHTML = hits.length ? hits.map(card).join("") : `<p class="empty">No products match “${esc(q)}”. Try “EI90”, “damper” or “hinge”.</p>`;
+    const hits = !q ? all.slice(0, 8) : all.filter(it => [it.name, it.rating, it.note, it.lead, it.body, it.kind === "doc" ? docText(it) + " catalogue" : "", ...(it.models || []), ...(it.specs || []).flat()].join(" ").toLowerCase().includes(q));
+    $("#searchRes").innerHTML = hits.length ? hits.map(anyCard).join("") : `<p class="empty">No products match “${esc(q)}”. Try “EI90”, “damper” or “hinge”.</p>`;
   }
   $("#q").addEventListener("input", search);
+  app.addEventListener("input", e => { if (e.target.id === "docQ") filterDocs(); });
 
   /* ---------- lightbox ---------- */
   let lbImgs = [], lbI = 0;
@@ -462,9 +517,10 @@ function start(D, meta) {
 
   /* ---------- delegated clicks ---------- */
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-fav],[data-add],[data-rm],[data-tab],[data-car],[data-lb],.drawer a,.search-res a");
+    const t = e.target.closest("[data-marq],[data-fav],[data-add],[data-rm],[data-tab],[data-car],[data-lb],.drawer a,.search-res a");
     if (!t) return;
     if (t.matches(".drawer a,.search-res a")) { closeAll(); return; }
+    if ("marq" in t.dataset) { const off = $(".marq").classList.toggle("paused"); t.setAttribute("aria-pressed", off); t.textContent = off ? "Play" : "Pause"; return; }
     if (t.dataset.fav) { e.preventDefault(); toggle(t.dataset.fav); }
     else if (t.dataset.add) toggle(t.dataset.add);
     else if (t.dataset.rm) toggle(t.dataset.rm);

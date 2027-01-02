@@ -13,6 +13,7 @@ frontend/                 ← Vercel "Root Directory"
   content/default.json    the original content: products, specs, slides, section images
   content/published.json  the live content, rewritten by the admin's Publish
   assets/uploads/         images uploaded in the admin (added on Publish)
+  assets/catalogues/      catalogue PDFs and covers, listed under "catalogues" in the content files
   vercel.json             tells Vercel not to deploy the admin's draft branch
   assets/                 logos and built-in photos
   admin/                  admin panel (index.html, admin.css, admin.js)

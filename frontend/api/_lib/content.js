@@ -56,6 +56,18 @@ export function validateContent(c) {
     if (!isText(h.name) || !isImage(h.img)) throw bad(`hardware ${h.id}`);
   });
 
+  // Catalogues (PDF files that ship with the site). Optional, so older drafts still load.
+  if (c.catalogues !== undefined) {
+    if (!Array.isArray(c.catalogues)) throw bad("catalogues must be a list");
+    c.catalogues.forEach(d => {
+      uniqueId(d.id, "catalogue");
+      if (!isText(d.name) || !groups.has(d.group)) throw bad(`catalogue ${d.id} name or group`);
+      if (!/^assets\/catalogues\/[\w-]+\.pdf$/.test(d.file) || !/^assets\/catalogues\/[\w-]+\.webp$/.test(d.cover)) throw bad(`catalogue ${d.id} file`);
+      if (d.product !== undefined && !isId(d.product)) throw bad(`catalogue ${d.id} product`);
+      if (d.also !== undefined && !(Array.isArray(d.also) && d.also.every(isId))) throw bad(`catalogue ${d.id} links`);
+    });
+  }
+
   return c;
 }
 
